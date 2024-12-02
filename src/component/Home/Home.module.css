@@ -1,0 +1,12 @@
+.fadeIn {
+    opacity: 0; /* Start invisible */
+    transition: opacity 1.5s ease-in-out; /* Adjusted duration for fade-in */
+  }
+  
+  .visible {
+    opacity: 1; /* Fully visible after fade-in */
+  }
+  
+  .hidden {
+    opacity: 0; /* Maintain invisible state when not visible */
+  }

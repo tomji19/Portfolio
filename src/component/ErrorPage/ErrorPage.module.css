@@ -1,0 +1,33 @@
+.content {
+  position: absolute;
+  top: 50%; /* Center vertically */
+  left: 50%; /* Center horizontally */
+  transform: translate(-50%, -50%);
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 80px;
+  border-radius: 8px;
+  z-index: 10;
+}
+
+.h-screen {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.imageOverlay {
+  position: relative;
+}
+
+.imageOverlay img {
+    height: 100vh;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}

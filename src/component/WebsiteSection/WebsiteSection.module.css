@@ -1,0 +1,25 @@
+/* Slide-in from the right animation */
+@keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(50px); /* Start 100px to the right */
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0); /* End in original position */
+    }
+  }
+  
+  .card {
+    opacity: 1;
+    transform: translateX(0);
+    animation: slideIn 1s ease forwards;
+
+  }
+  
+  .card.visible {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: opacity 0.1s ease, transform 0.5s ease;
+  }
+  

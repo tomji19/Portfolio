@@ -1,0 +1,32 @@
+@font-face {
+  font-family: "BebasNeue";
+  src: url("../../assets/fonts/BebasNeue-Regular.ttf");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.navbarSection {
+  position: absolute;
+  backdrop-filter: blur(0rem);
+  z-index: 10;
+}
+
+.navbarLinks {
+  font-family: "BebasNeue", sans-serif;
+}
+
+.navbarLinks ul li {
+  transition: all 0.5s ease;
+  padding: 0.3rem 2rem;
+}
+
+.navbarLinks ul li:hover {
+  cursor: pointer;
+  color: black;
+  background-color: #d4a30f;
+}
+
+.linkContainer {
+  background-color: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(0rem);
+}
