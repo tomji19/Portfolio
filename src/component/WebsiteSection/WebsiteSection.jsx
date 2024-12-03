@@ -21,7 +21,7 @@ export default function WebsiteSection() {
       id: 1,
       name: "Nabat Egypt",
       src: nabategypt,
-      url: "https://example.com/nabategypt",
+      url: "nabategypt.net",
       description:
         "Tailwind CSS, React.js, Javascript(ES6+), Netlify, Firebase",
     },

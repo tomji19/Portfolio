@@ -84,11 +84,13 @@ export default function Navbar() {
         } transition-colors duration-500 fixed flex justify-between px-10 py-7 end-0 start-0 left-0 z-10`}
       >
         <div className={`${classes.container} flex items-center`}>
-          <img
-            src={logonobackgroundwhite}
-            alt="Logo image in the header 'Youssef Ashour'"
-            className={`${classes.logo} sm:w-[100%]`}
-          />
+          <a href="/">
+            <img
+              src={logonobackgroundwhite}
+              alt="Logo image in the header 'Youssef Ashour'"
+              className={`${classes.logo} sm:w-[100%]`}
+            />
+          </a>
         </div>
 
         <div className="md:hidden">
