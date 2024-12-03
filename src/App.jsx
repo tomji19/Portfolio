@@ -3,7 +3,6 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Layout from "./component/Layout/Layout";
 import Home from "./component/Home/Home";
 import ErrorPage from "./component/ErrorPage/ErrorPage";
-import Loader from "./component/Loader/Loader";
 import ContactSection from "./component/ContactSection/ContactSection";
 import CertificationSection from "./component/CertificationSection/CertificationSection";
 import FitCoachCaseStudy from "./component/FitCoachCaseStudy/FitCoachCaseStudy";
@@ -18,32 +17,24 @@ export default function App() {
       errorElement: <ErrorPage />,
       children: [
         {
-          path: "/",
+          index: true,
           element: <Home />,
-          errorElement: <ErrorPage />,
         },
         {
-          path: "/fitcoach",
+          path: "fitcoach",
           element: <FitCoachCaseStudy />,
-          errorElement: <ErrorPage />,
         },
         {
-          path: "/tourify",
+          path: "tourify",
           element: <TourifyCaseStudy />,
-          errorElement: <ErrorPage />,
         },
         {
-          path: "/wrapandgo",
+          path: "wrapandgo",
           element: <WrapGoCaseStudy />,
-          errorElement: <ErrorPage />,
         },
       ],
     },
   ]);
 
-  return (
-    <>
-      <RouterProvider router={Router} />
-    </>
-  );
+  return <RouterProvider router={Router} />;
 }
