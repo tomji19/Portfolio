@@ -17,24 +17,92 @@ export default function WebsiteSection() {
   const [activeCategory, setActiveCategory] = useState("websites");
   const [isVisible, setIsVisible] = useState(false);
   const websites = [
-    { id: 1, name: "Atom Clothing Ecommerce Website", src: atomclothing },
-    { id: 2, name: "Cozy Inside Ecommerce Website", src: cozyinside },
-    { id: 3, name: "Nabat Egypt Ecommerce Website", src: nabategypt },
-    { id: 4, name: "Living Lightly Ecommerce Website", src: livinglightly },
-    { id: 5, name: "Fablousmeno Website", src: fablousmeno },
-    { id: 6, name: "Quant Strats Website", src: quantstrats },
-    { id: 7, name: "Mechanic Hub Website", src: mechanichub },
-    { id: 8, name: "Hotel Bookers website", src: hotelbookers },
-    { id: 9, name: "Fresh Cart website", src: freshcart },
+    {
+      id: 1,
+      name: "Nabat Egypt",
+      src: nabategypt,
+      url: "https://example.com/nabategypt",
+      description:
+        "Tailwind CSS, React.js, Javascript(ES6+), Netlify, Firebase",
+    },
+    {
+      id: 2,
+      name: "Fresh Cart",
+      src: freshcart,
+      url: "https://example.com/nabategypt",
+      description: "Tailwind CSS, React.js, Javascript(ES6+)",
+    },
+    {
+      id: 3,
+      name: "Atom Clothing Ecommerce Website",
+      src: atomclothing,
+      url: "https://example.com/nabategypt",
+      description: "Wordpress",
+    },
+    {
+      id: 4,
+      name: "Cozy Inside Ecommerce Website",
+      src: cozyinside,
+      url: "https://example.com/nabategypt",
+      description: "Wordpress",
+    },
+    {
+      id: 5,
+      name: "Living Lightly Ecommerce Website",
+      src: livinglightly,
+      url: "https://example.com/nabategypt",
+      description: "Wordpress",
+    },
+    {
+      id: 6,
+      name: "Fablousmeno",
+      src: fablousmeno,
+      description: "Wordpress",
+      url: "https://fabulousmenopause.com/",
+    },
+    {
+      id: 7,
+      name: "Quant Strats",
+      src: quantstrats,
+      description: "Wordpress",
+      url: "https://quantstrats.tech/",
+    },
+    {
+      id: 8,
+      name: "Mechanic Hub",
+      src: mechanichub,
+      description: "Wordpress",
+      url: "https://fabulousmenopause.com/",
+    },
+    {
+      id: 9,
+      name: "Hotel Bookers",
+      src: hotelbookers,
+      description: "Wordpress",
+    },
   ];
   const uiux = [
-    { id: 1, name: "Wrap & Go", src: fitcoach },
-    { id: 2, name: "Fit Coach", src: tourify },
-    { id: 3, name: "Tourify", src: wrapgo },
+    {
+      id: 1,
+      name: "Fit Coach",
+      src: fitcoach,
+      url: "/fitcoach",
+    },
+    {
+      id: 2,
+      name: "Tourify",
+      src: tourify,
+      url: "/tourify",
+    },
+    { 
+      id: 3, 
+      name: "Wrap & Go",
+      src: wrapgo, 
+      url: "/wrapandgo",
+    },
   ];
+
   const displayedItems = activeCategory === "websites" ? websites : uiux;
-
-
 
   return (
     <>
@@ -84,7 +152,7 @@ export default function WebsiteSection() {
                 className={`${classes.card} ${
                   isVisible ? "visible" : ""
                 } w-[43rem] h-[50rem] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md relative mb-10`}
-              > 
+              >
                 <img
                   className="rounded-t-lg w-[60rem] h-[40rem]"
                   src={item.src}
@@ -92,14 +160,17 @@ export default function WebsiteSection() {
                 />
                 <div className="p-7 sm:p-5 md:p-10 flex flex-col justify-between h-[10rem] text-center md:text-left">
                   <div className="flex flex-col">
-                    <h5 className="text-xl sm:text-[1.8rem] lg:text-4xl">{item.name}</h5>
-                    <p className="text-lg sm:text-[1.2rem] lg:text-xl text-gray-400 font-[raleway] sm:break-words md:break-words">
-                      {item.id === 9 ? "Tailwind CSS, React.js, Javascript(ES6+)" : "Wordpress"}
+                    <h5 className="text-xl sm:text-[1.8rem] lg:text-4xl">
+                      {item.name}
+                    </h5>
+                    <p className="text-lg sm:text-[1.2rem] lg:text-xl text-gray-400 font-[raleway] sm:max-w-[55ch] lg:max-w-[30ch]">
+                      {item.description}
                     </p>
                   </div>
                   <div className="sm:relative sm:right-auto sm:bottom-auto sm:my-2 md:flex md:justify-ends md:absolute md:right-10 md:bottom-14">
                     <a
-                      href="#_"
+                      target="_blank"
+                      href={item.url}
                       className="relative inline-flex items-center px-10 py-2 sm:px-10 sm:py-2 md:px-12 md:py-3 overflow-hidden text-xl text-white bg-[#ffffff33] rounded-lg hover:text-black group hover:bg-gray-50"
                     >
                       <span className="absolute left-0 block w-full h-0 transition-all bg-[#d4a30f] opacity-100 group-hover:h-full top-1/2 group-hover:top-0 duration-900 ease"></span>
@@ -119,7 +190,9 @@ export default function WebsiteSection() {
                           ></path>
                         </svg>
                       </span>
-                      <span className="relative sm:text-md md:text-xl">View Website</span>
+                      <span className="relative sm:text-md md:text-xl">
+                        View Website
+                      </span>
                     </a>
                   </div>
                 </div>
@@ -148,7 +221,8 @@ export default function WebsiteSection() {
                     </div>
                     <div className="flex justify-ends absolute right-5 bottom-14">
                       <a
-                        href="#_"
+                      target="_blank"
+                        href={item.url}
                         className="relative inline-flex items-center px-12 py-3 overflow-hidden text-xl text-white bg-[#ffffff33] rounded-lg hover:text-black group hover:bg-gray-50"
                       >
                         <span className="absolute left-0 block w-full h-0 transition-all bg-[#d4a30f] opacity-100 group-hover:h-full top-1/2 group-hover:top-0 duration-900 ease"></span>
@@ -181,4 +255,3 @@ export default function WebsiteSection() {
     </>
   );
 }
-

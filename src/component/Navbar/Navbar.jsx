@@ -72,10 +72,6 @@ export default function Navbar() {
     }, 15);
   };
 
-  // const toggleMobileMenu = () => {
-  //   setIsMobileMenuOpen(!isMobileMenuOpen);
-  // };
-
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
@@ -95,16 +91,6 @@ export default function Navbar() {
           />
         </div>
 
-        {/* Hamburger Menu Icon for Mobile */}
-        {/* <div className="md:hidden">
-            <button
-              onClick={toggleMobileMenu}
-              className="text-white text-3xl focus:outline-none"
-            >
-              {isMobileMenuOpen ? "✕" : (isMobileMenuOpen ? null : "☰")}
-            </button>
-          </div> */}
-
         <div className="md:hidden">
           <button
             onClick={toggleMobileMenu}
@@ -123,7 +109,7 @@ export default function Navbar() {
                 e.preventDefault();
                 scrollToSection("about-section", 1000);
               }}
-              className="relative inline-flex items-center px-12 py-3 overflow-hidden text-2xl text-whites rounded-lg hover:text-black group hover:bg-gray-50"
+              className="relative cursor inline-flex items-center px-12 py-3 overflow-hidden text-2xl text-whites rounded-lg hover:text-black group hover:bg-gray-50"
             >
               <span className="absolute left-0 block w-full h-0 transition-all bg-[#d4a30f] opacity-100 group-hover:h-full top-1/2 group-hover:top-0 duration-900 ease"></span>
               <span className="absolute right-0 flex items-center justify-start w-10 h-10 duration-300 transform translate-x-full group-hover:translate-x-0 ease">
@@ -219,7 +205,7 @@ export default function Navbar() {
       {showScrollButton && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-10 right-10 w-12 h-12 flex items-center justify-center rounded-full bg-white text-black shadow-lg transition duration-300 hover:bg-[#d4a30f] z-50"
+          className="fixed cursor-pointer bottom-10 right-10 w-12 h-12 flex items-center justify-center rounded-full bg-white text-black shadow-lg transition duration-300 hover:bg-[#d4a30f] z-50"
         >
           ↑
         </button>
