@@ -1,5 +1,5 @@
 import "./App.css";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Navigate } from "react-router-dom";
 import Layout from "./component/Layout/Layout";
 import Home from "./component/Home/Home";
 import ErrorPage from "./component/ErrorPage/ErrorPage";
@@ -16,22 +16,26 @@ export default function App() {
       element: <Layout />,
       errorElement: <ErrorPage />,
       children: [
-        {
-          index: true,
-          element: <Home />,
+        { 
+          index: true, 
+          element: <Home /> 
+        },
+        { 
+          path: "fitcoach", 
+          element: <FitCoachCaseStudy /> 
+        },
+        { 
+          path: "tourify", 
+          element: <TourifyCaseStudy /> 
+        },
+        { 
+          path: "wrapandgo", 
+          element: <WrapGoCaseStudy /> 
         },
         {
-          path: "fitcoach",
-          element: <FitCoachCaseStudy />,
-        },
-        {
-          path: "tourify",
-          element: <TourifyCaseStudy />,
-        },
-        {
-          path: "wrapandgo",
-          element: <WrapGoCaseStudy />,
-        },
+          path: "*",
+          element: <Navigate to="/" replace />
+        }
       ],
     },
   ]);
