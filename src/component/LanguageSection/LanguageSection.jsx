@@ -12,6 +12,7 @@ import firebase from "../../assets/images/firebase.svg";
 import netlify from "../../assets/images/netlify.svg";
 import github from "../../assets/images/github.svg";
 import git from "../../assets/images/git.svg";
+import vercel from "../../assets/images/vercel.svg";
 
 export default function LanguageSection() {
   return (
@@ -127,7 +128,18 @@ export default function LanguageSection() {
                   </div>
                 </div>
 
-
+                <div className="w-full flex mb-10">
+                  <div className="w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-0">
+                    <img
+                      className="sm:w-[3.1rem] md:w-[3.3rem]"
+                      src={vercel}
+                      alt="Vercel"
+                    />
+                    <div className="flex items-center ml-2">
+                      <h3 className="sm:text-[1.9rem] md:text-4xl">Vercel</h3>
+                    </div>
+                  </div>
+                </div>
 
               </div>
             </div>
