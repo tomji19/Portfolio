@@ -95,7 +95,7 @@ export default function ContactSection() {
                     <time className="mb-1 text-lg font-[Raleway] text-white">
                       LinkedIn
                     </time>
-                    <h3 className="text-[1.6rem] sm:text-[1.5rem] md:text-[1.8rem] mb-3 mt-1 text-[#d4a30f]">
+                    <h3 className="text-[1.4rem] sm:text-[1.5rem] md:text-[1.8rem] mb-3 mt-1 text-[#d4a30f]">
                       linkedin.com/in/youssefashour19
                     </h3>
                   </li>
@@ -104,7 +104,7 @@ export default function ContactSection() {
                     <time className="mb-1 text-lg font-[Raleway] text-white">
                       Email
                     </time>
-                    <h3 className="text-[1.7rem] sm:text-[1.6rem] md:text-[1.8rem] mb-3 mt-1 text-[#d4a30f]">
+                    <h3 className="text-[1.5rem] sm:text-[1.6rem] md:text-[1.8rem] mb-3 mt-1 text-[#d4a30f]">
                       youssefashour19@gmail.com
                     </h3>
                   </li>
@@ -120,7 +120,7 @@ export default function ContactSection() {
                 </ol>
               </div>
 
-              <form className="sm:mt-10 sm:w-[100%] md:w-[100%] p-4 border border-[#3a3434] rounded-lg" onSubmit={formik.handleSubmit}>
+              <form className="mt-5 sm:mt-10 sm:w-[100%] md:w-[100%] p-4 border border-[#3a3434] rounded-lg" onSubmit={formik.handleSubmit}>
                 {error && <p className="text-red-500">{error}</p>}
                 {success && <p className="text-green-500">Message sent successfully!</p>}
                 <div className="mb-4">

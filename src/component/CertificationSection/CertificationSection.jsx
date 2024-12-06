@@ -49,7 +49,7 @@ export default function CertificationSection() {
           <button
             type="button"
             onClick={prevSlide}
-            className="absolute top-1/2 left-2 sm:left-0 z-30 flex items-center justify-center h-10 sm:h-12 w-10 sm:w-12 rounded-full bg-white/50 group hover:bg-[#d4a30f] -translate-y-1/2"
+            className="absolute top-1/2 left-2 sm:left-0 z-30 flex items-center justify-center h-8 sm:h-12 w-8 sm:w-12 rounded-full bg-white/50 group hover:bg-[#d4a30f] -translate-y-1/2"
           >
             <svg
               className="w-6 h-6 text-black"
@@ -71,7 +71,7 @@ export default function CertificationSection() {
           <button
             type="button"
             onClick={nextSlide}
-            className="absolute top-1/2 right-2 sm:right-0 z-30 flex items-center justify-center h-10 sm:h-12 w-10 sm:w-12 rounded-full bg-white/50 group hover:bg-[#d4a30f] -translate-y-1/2"
+            className="absolute top-1/2 right-2 sm:right-0 z-30 flex items-center justify-center h-8 sm:h-12 w-8 sm:w-12 rounded-full bg-white/50 group hover:bg-[#d4a30f] -translate-y-1/2"
           >
             <svg
               className="w-6 h-6 text-black"

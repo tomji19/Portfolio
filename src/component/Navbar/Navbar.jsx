@@ -81,10 +81,10 @@ export default function Navbar() {
       <section
         className={`${classes.navbarSection} ${
           isScrolled ? "bg-[rgba(0,0,0,0.7)]" : "bg-transparent"
-        } transition-colors duration-500 fixed w-full flex justify-between px-10 py-7 end-0 start-0 left-0 z-10`}
+        } transition-colors duration-500 fixed w-full flex justify-between px-3 md:px-10 py-7 end-0 start-0 left-0 z-10`}
       >
         <div className={`${classes.container} flex items-center`}>
-          <a href="/">
+          <a href="/" >
             <img
               src={logonobackgroundwhite}
               alt="Logo image in the header 'Youssef Ashour'"
@@ -207,7 +207,7 @@ export default function Navbar() {
       {showScrollButton && (
         <button
           onClick={scrollToTop}
-          className=" fixed cursor-pointer bottom-10 right-10 w-12 h-12 flex items-center justify-center rounded-full bg-white text-black shadow-lg transition duration-300 hover:bg-[#d4a30f] z-50"
+          className="fixed cursor-pointer bottom-10 right-10 w-12 h-12 flex items-center justify-center rounded-full bg-white text-black shadow-lg transition duration-300 hover:bg-[#d4a30f] z-50"
         >
           ↑
         </button>
