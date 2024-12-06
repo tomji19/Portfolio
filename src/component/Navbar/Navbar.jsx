@@ -88,7 +88,7 @@ export default function Navbar() {
             <img
               src={logonobackgroundwhite}
               alt="Logo image in the header 'Youssef Ashour'"
-              className={`${classes.logo} sm:w-[100%]`}
+              className={`${classes.logo} w-[80%] sm:w-[100%]`}
             />
           </a>
         </div>

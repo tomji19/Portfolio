@@ -163,9 +163,9 @@ export default function WebsiteSection() {
                 src={item.src}
                 alt={`${item.name} website image`}
               />
-              <div className="p-4 sm:p-7 lg:p-10 flex flex-col justify-between text-center sm:text-left">
+              <div className="p-7 sm:p-7 lg:p-5 flex flex-col justify-between text-center sm:text-left">
                 <div className="flex flex-col">
-                  <h5 className={`${activeCategory === "uiux" ? "text-center" : "text-left"} text-lg sm:text-xl lg:text-4xl`}>
+                  <h5 className={`${activeCategory === "uiux" ? "text-center" : "text-left"} text-xl sm:text-xl lg:text-4xl`}>
                     {item.name}
                   </h5>
 

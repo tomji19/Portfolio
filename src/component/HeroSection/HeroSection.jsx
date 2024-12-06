@@ -43,8 +43,8 @@ export default function HeroSection() {
           className={`${classes.backgroundVideo}`}
         />
         <div className={`${classes.textOverlay}`}>
-          <h1 className="text-3xl sm:text-7xl md:text-8xl lg:text-9xl">FrontEnd Developer</h1>
-          <p className="text-xl sm:text-2xl md:text-4xl md:mb-5 lg:text-4xl lg:mb-12">From a Designer to a Developer</p>
+          <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl">FrontEnd Developer</h1>
+          <p className="text-2xl sm:text-2xl md:text-4xl md:mb-5 lg:text-4xl -mb-[5rem] lg:mb-12">From a Designer to a Developer</p>
         </div>
         <div className={`${classes.buttons}`}>
           <a

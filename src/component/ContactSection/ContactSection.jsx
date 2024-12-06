@@ -53,7 +53,7 @@ export default function ContactSection() {
               <h1 className="text-8xl">Contact</h1>
             </div>
 
-            <div className="w-[80%] sm:w-[100%] sm:flex flex-col justify-center items-center md:flex-row md:w-[100%] md:p-4">
+            <div className="w-[100%] sm:w-[100%] sm:flex flex-col justify-center items-center md:flex-row md:w-[100%] md:p-4">
               <div className="flex flex-wrap justify-between md:w-full md:flex md:justify-between">
                 <div className="w-full flex mb-10"></div>
                 <ol className="relative border-s border-[#3a3434] -mt-10">
@@ -62,7 +62,7 @@ export default function ContactSection() {
                     <time className="mb-1 text-lg font-[Raleway] text-white">
                       Whatsapp
                     </time>
-                    <h3 className="text-[1.5rem] sm:text-[1.7rem] md:text-[1.8rem] mb-3 mt-1 text-[#d4a30f]">
+                    <h3 className="text-[1.9rem] sm:text-[1.7rem] md:text-[1.8rem] mb-3 mt-1 text-[#d4a30f]">
                       (+20)1270545289
                     </h3>
                     <a
@@ -95,7 +95,7 @@ export default function ContactSection() {
                     <time className="mb-1 text-lg font-[Raleway] text-white">
                       LinkedIn
                     </time>
-                    <h3 className="text-[1.2rem] sm:text-[1.5rem] md:text-[1.8rem] mb-3 mt-1 text-[#d4a30f]">
+                    <h3 className="text-[1.6rem] sm:text-[1.5rem] md:text-[1.8rem] mb-3 mt-1 text-[#d4a30f]">
                       linkedin.com/in/youssefashour19
                     </h3>
                   </li>
@@ -104,7 +104,7 @@ export default function ContactSection() {
                     <time className="mb-1 text-lg font-[Raleway] text-white">
                       Email
                     </time>
-                    <h3 className="text-[1.3rem] sm:text-[1.6rem] md:text-[1.8rem] mb-3 mt-1 text-[#d4a30f]">
+                    <h3 className="text-[1.7rem] sm:text-[1.6rem] md:text-[1.8rem] mb-3 mt-1 text-[#d4a30f]">
                       youssefashour19@gmail.com
                     </h3>
                   </li>
@@ -113,7 +113,7 @@ export default function ContactSection() {
                     <time className="mb-1 text-lg font-[Raleway] text-white">
                       Github
                     </time>
-                    <h3 className="text-[1.5rem] sm:text-[1.6rem] md:text-[1.8rem] mb-3 mt-1 text-[#d4a30f]">
+                    <h3 className="text-[1.8rem] sm:text-[1.6rem] md:text-[1.8rem] mb-3 mt-1 text-[#d4a30f]">
                     github.com/tomji19
                     </h3>
                   </li>

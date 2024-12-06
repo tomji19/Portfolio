@@ -27,7 +27,7 @@ export default function CertificationSection() {
 
         {/* Slider Container */}
         <div className="w-full md:w-[60%] p-4 relative flex justify-center">
-          <div className="relative h-[20rem] sm:h-[25rem] md:h-[30rem] lg:h-[35rem] w-full max-w-[45rem] overflow-hidden rounded-lg">
+          <div className="relative h-[15rem] sm:h-[25rem] md:h-[30rem] lg:h-[35rem] w-[85%] max-w-[45rem] overflow-hidden rounded-lg">
             {/* Slider */}
             <div
               className="absolute inset-0 flex transition-transform duration-500"
