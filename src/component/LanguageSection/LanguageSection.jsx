@@ -17,16 +17,16 @@ import vercel from "../../assets/images/vercel.svg";
 export default function LanguageSection() {
   return (
     <>
-      <section className="px-16 py-7">
+      <section className="px-16 py-7 max-w-[100%]">
         <div>
           <div className="flex items-center">
-            <div className="sm:hidden md:block md:w-[40%] md:-4 md:text-start">
+            <div className="hidden sm:hidden md:block md:w-[40%] md:-4 md:text-start">
               <h1 className="text-8xl">Skills</h1>
             </div>
             <div className=" md:w-[60%] md:p-4">
               <div className="flex flex-wrap w-full">
                 <div className="w-full flex mb-10">
-                  <div className="w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-0">
+                  <div className="w-[40%] md:w-[50%] lg:w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-0">
                     <img
                       className="sm:w-[3.1rem] md:w-[4.1rem]"
                       src={bootstrap}
@@ -37,7 +37,7 @@ export default function LanguageSection() {
                     </div>
                   </div>
 
-                  <div className="w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-5">
+                  <div className="w-[40%] md:w-[50%] lg:w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-5">
                     <img
                       className="sm:w-[3.1rem] md:w-[4.1rem]"
                       src={tailwind}
@@ -50,7 +50,7 @@ export default function LanguageSection() {
                 </div>
 
                 <div className="w-full flex mb-10">
-                  <div className="w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-0">
+                  <div className="w-[40%] md:w-[50%] lg:w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-0">
                     <img
                       className="sm:w-[3.1rem] md:w-[4.1rem]"
                       src={javascript}
@@ -61,7 +61,7 @@ export default function LanguageSection() {
                     </div>
                   </div>
 
-                  <div className="w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-5">
+                  <div className="w-[40%] md:w-[50%] lg:w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-5">
                     <img className="sm:w-[3.1rem] md:w-[4.1rem]" src={react} alt="react" />
                     <div className="flex items-center ml-2">
                       <h3 className="sm:text-[1.9rem] md:text-4xl">React</h3>
@@ -70,7 +70,7 @@ export default function LanguageSection() {
                 </div>
 
                 <div className="w-full flex mb-10">
-                  <div className="w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-0">
+                  <div className="w-[40%] md:w-[50%] lg:w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-0">
                     <img
                       className="sm:w-[3.1rem] md:w-[4.1rem]"
                       src={wordpress}
@@ -81,7 +81,7 @@ export default function LanguageSection() {
                     </div>
                   </div>
 
-                  <div className="w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-5">
+                  <div className="w-[40%] md:w-[50%] lg:w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-5">
                     <img className="sm:w-[3.1rem] md:w-[4.1rem]" src={figma} alt="Figma" />
                     <div className="flex items-center ml-2">
                       <h3 className="sm:text-[1.9rem] md:text-4xl">Figma</h3>
@@ -90,14 +90,14 @@ export default function LanguageSection() {
                 </div>
 
                 <div className="w-full flex mb-10">
-                  <div className="w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-0">
+                  <div className="w-[40%] md:w-[50%] lg:w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-0">
                     <img className="sm:w-[3.1rem] md:w-[4.1rem]" src={firebase} alt="Firebase" />
                     <div className="flex items-center ml-2">
                       <h3 className="sm:text-[1.9rem] md:text-4xl">Firebase</h3>
                     </div>
                   </div>
 
-                  <div className="w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-5">
+                  <div className="w-[40%] md:w-[50%] lg:w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-5">
                     <img className="sm:w-[3.1rem] md:w-[4.1rem]" src={netlify} alt="Netlify" />
                     <div className="flex items-center ml-2">
                       <h3 className="sm:text-[1.9rem] md:text-4xl">Netlify</h3>
@@ -106,7 +106,7 @@ export default function LanguageSection() {
                 </div>
 
                 <div className="w-full flex mb-10">
-                  <div className="w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-0">
+                  <div className="w-[40%] md:w-[50%] lg:w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-0">
                     <img
                       className="sm:w-[3.1rem] md:w-[4.1rem]"
                       src={github}
@@ -116,7 +116,7 @@ export default function LanguageSection() {
                       <h3 className="sm:text-[1.9rem] md:text-4xl">Github</h3>
                     </div>
                   </div>
-                  <div className="w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-5">
+                  <div className="w-[40%] md:w-[50%] lg:w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-5">
                     <img
                       className="sm:w-[3.1rem] md:w-[4.1rem]"
                       src={git}
@@ -129,7 +129,7 @@ export default function LanguageSection() {
                 </div>
 
                 <div className="w-full flex mb-10">
-                  <div className="w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-0">
+                  <div className="w-[40%] md:w-[50%] lg:w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-0">
                     <img
                       className="sm:w-[3.1rem] md:w-[3.3rem]"
                       src={vercel}

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import classes from "./HeroSection.module.css";
 import video1 from "../../assets/videos/video1.mp4";
-import video2 from "../../assets/videos/video2.mp4";
 
 export default function HeroSection() {
   const scrollToSection = (sectionId, duration) => {
@@ -32,7 +31,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section className={`${classes.homeSection}`}>
+    <section className={`${classes.homeSection} w-full overflow-x-hidden`}>
       <div className={classes.homeContainer}>
         <div className={classes.videoOverlay}></div>
         <video
@@ -40,11 +39,12 @@ export default function HeroSection() {
           autoPlay
           loop
           muted
+          playsInline
           className={`${classes.backgroundVideo}`}
         />
         <div className={`${classes.textOverlay}`}>
-          <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl">FrontEnd Developer</h1>
-          <p className="text-2xl sm:text-2xl md:text-4xl md:mb-5 lg:text-4xl lg:mb-12">From a Designer to a Developer</p>
+          <h1 className="text-3xl sm:text-7xl md:text-8xl lg:text-9xl">FrontEnd Developer</h1>
+          <p className="text-xl sm:text-2xl md:text-4xl md:mb-5 lg:text-4xl lg:mb-12">From a Designer to a Developer</p>
         </div>
         <div className={`${classes.buttons}`}>
           <a

@@ -15,7 +15,6 @@ import wrapgo from "../../assets/images/websiteimages/wrapgo.png";
 
 export default function WebsiteSection() {
   const [activeCategory, setActiveCategory] = useState("websites");
-  const [isVisible, setIsVisible] = useState(false);
   const websites = [
     {
       id: 1,
@@ -85,19 +84,22 @@ export default function WebsiteSection() {
     {
       id: 1,
       name: "Fit Coach",
+      description: "Figma",
       src: fitcoach,
       url: "/fitcoach",
     },
     {
       id: 2,
       name: "Tourify",
+      description: "Figma",
       src: tourify,
       url: "/tourify",
     },
-    { 
-      id: 3, 
+    {
+      id: 3,
       name: "Wrap & Go",
-      src: wrapgo, 
+      description: "Figma",
+      src: wrapgo,
       url: "/wrapandgo",
     },
   ];
@@ -106,8 +108,8 @@ export default function WebsiteSection() {
 
   return (
     <>
-      <section className="px-16 relative">
-        <ul className="flex flex-wrap justify-center text-4xl font-medium text-center border-b border-[#3a3434] mb-5">
+      <section className="px-4 sm:px-8 lg:px-16 relative max-w-full overflow-hidden">
+        <ul className="flex flex-wrap justify-center text-xl sm:text-2xl lg:text-4xl font-medium text-center border-b border-[#3a3434] mb-5">
           <li className="me-2">
             <a
               id="websites"
@@ -144,112 +146,65 @@ export default function WebsiteSection() {
           </li>
         </ul>
 
-        <div className={`${classes.container} flex flex-wrap justify-between`}>
-          {activeCategory === "websites" ? (
-            displayedItems.map((item) => (
-              <div
-                key={item.id}
-                className={`${classes.card} ${
-                  isVisible ? "visible" : ""
-                } w-[43rem] h-[50rem] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md relative mb-10`}
-              >
-                <img
-                  className="rounded-t-lg w-[60rem] h-[40rem]"
-                  src={item.src}
-                  alt={`${item.name} website image`}
-                />
-                <div className="p-7 sm:p-5 md:p-10 flex flex-col justify-between h-[10rem] text-center md:text-left">
-                  <div className="flex flex-col">
-                    <h5 className="text-xl sm:text-[1.8rem] lg:text-4xl">
-                      {item.name}
-                    </h5>
-                    <p className="text-lg sm:text-[1.2rem] lg:text-xl text-gray-400 font-[raleway] sm:max-w-[55ch] lg:max-w-[30ch]">
-                      {item.description}
-                    </p>
-                  </div>
-                  <div className="sm:relative sm:right-auto sm:bottom-auto sm:my-2 md:flex md:justify-ends md:absolute md:right-10 md:bottom-14">
-                    <a
-                      target="_blank"
-                      href={item.url}
-                      className="relative inline-flex items-center px-10 py-2 sm:px-10 sm:py-2 md:px-12 md:py-3 overflow-hidden text-xl text-white bg-[#ffffff33] rounded-lg hover:text-black group hover:bg-gray-50"
-                    >
-                      <span className="absolute left-0 block w-full h-0 transition-all bg-[#d4a30f] opacity-100 group-hover:h-full top-1/2 group-hover:top-0 duration-900 ease"></span>
-                      <span className="absolute right-0 flex items-center justify-start w-10 h-10 duration-300 transform translate-x-full group-hover:translate-x-0 ease">
-                        <svg
-                          className="w-5 h-5"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                            d="M14 5l7 7m0 0l-7 7m7-7H3"
-                          ></path>
-                        </svg>
-                      </span>
-                      <span className="relative sm:text-md md:text-xl">
-                        View Website
-                      </span>
-                    </a>
-                  </div>
+        <div
+          className={`${classes.container} grid grid-cols-1 sm:grid-cols-2 ${
+            activeCategory === "websites" ? "lg:grid-cols-2" : "lg:grid-cols-3"
+          } gap-8 max-w-full`}
+        >
+          {displayedItems.map((item) => (
+            <div
+              key={item.id}
+              className={`${classes.card} ${
+                activeCategory === "uiux" ? "" : "border border-[#3a3434]"
+              } rounded-lg relative mt-5`}
+            >
+              <img
+                className="rounded-t-lg w-full h-[20rem] sm:h-[30rem] lg:h-[40rem] object-contain"
+                src={item.src}
+                alt={`${item.name} website image`}
+              />
+              <div className="p-4 sm:p-7 lg:p-10 flex flex-col justify-between text-center sm:text-left">
+                <div className="flex flex-col">
+                  <h5 className={`${activeCategory === "uiux" ? "text-center" : "text-left"} text-lg sm:text-xl lg:text-4xl`}>
+                    {item.name}
+                  </h5>
+
+                  <p className={`${activeCategory === "uiux" ? "text-center" : "text-left"} text-sm sm:text-lg lg:text-xl text-gray-400 font-[raleway] sm:max-w-[55ch] lg:mb-5`}>
+                    {item.description}
+                  </p>
+                </div>
+                <div className={`mt-4 sm:mt-2 lg:mt-0 flex ${activeCategory === "uiux" ? "justify-center" : "justify-start"}`}>
+                  <a
+                    target="_blank"
+                    href={item.url}
+                    className="relative inline-flex items-center px-8 py-2 sm:px-10 sm:py-3 lg:px-12 lg:py-3 overflow-hidden text-lg sm:text-xl text-white bg-[#ffffff33] rounded-lg hover:text-black group hover:bg-gray-50"
+                  >
+                    <span className="absolute left-0 block w-full h-0 transition-all bg-[#d4a30f] opacity-100 group-hover:h-full top-1/2 group-hover:top-0 duration-900 ease"></span>
+                    <span className="absolute right-0 flex items-center justify-start w-10 h-10 duration-300 transform translate-x-full group-hover:translate-x-0 ease">
+                      <svg
+                        className="w-5 h-5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                          d="M14 5l7 7m0 0l-7 7m7-7H3"
+                        ></path>
+                      </svg>
+                    </span>
+                    <span className="relative">
+                      View
+                      {activeCategory === "websites" ? "Website" : "Mockup"}
+                    </span>
+                  </a>
                 </div>
               </div>
-            ))
-          ) : (
-            <div className="flex flex-wrap justify-center">
-              {displayedItems.map((item) => (
-                <div
-                  key={item.id}
-                  className={`${classes.card} ${
-                    isVisible ? "visible" : ""
-                  } rounded-lg relative mb-10 ml-16 mt-3`}
-                >
-                  <img
-                    className="rounded-t-lg w-[23rem] h-[40rem]"
-                    src={item.src}
-                    alt={`${item.name} website image`}
-                  />
-                  <div className="p-10 flex flex-col justify-between h-[10rem]">
-                    <div>
-                      <h5 className="text-3xl sm:text-3xl">{item.name}</h5>
-                      <p className="text-[1.3rem] text-gray-400 font-[raleway]">
-                        Figma
-                      </p>
-                    </div>
-                    <div className="flex justify-ends absolute right-5 bottom-14">
-                      <a
-                      target="_blank"
-                        href={item.url}
-                        className="relative inline-flex items-center px-12 py-3 overflow-hidden text-xl text-white bg-[#ffffff33] rounded-lg hover:text-black group hover:bg-gray-50"
-                      >
-                        <span className="absolute left-0 block w-full h-0 transition-all bg-[#d4a30f] opacity-100 group-hover:h-full top-1/2 group-hover:top-0 duration-900 ease"></span>
-                        <span className="absolute right-0 flex items-center justify-start w-10 h-10 duration-300 transform translate-x-full group-hover:translate-x-0 ease">
-                          <svg
-                            className="w-5 h-5"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth="2"
-                              d="M14 5l7 7m0 0l-7 7m7-7H3"
-                            ></path>
-                          </svg>
-                        </span>
-                        <span className="relative">View Mockup</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              ))}
             </div>
-          )}
+          ))}
         </div>
       </section>
     </>
