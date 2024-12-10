@@ -22,7 +22,7 @@ export default function WebsiteSection() {
       src: nabategypt,
       url: "nabategypt.net",
       description:
-        "Tailwind CSS, React.js, Javascript(ES6+), Netlify, Firebase",
+        "Tailwind CSS, React.js, Javascript(ES6+), Vercel, Firebase, Supabase",
     },
     {
       id: 2,
@@ -197,7 +197,7 @@ export default function WebsiteSection() {
                       </svg>
                     </span>
                     <span className="relative">
-                      View
+                      View&nbsp;
                       {activeCategory === "websites" ? "Website" : "Mockup"}
                     </span>
                   </a>

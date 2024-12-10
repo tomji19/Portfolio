@@ -13,6 +13,7 @@ import netlify from "../../assets/images/netlify.svg";
 import github from "../../assets/images/github.svg";
 import git from "../../assets/images/git.svg";
 import vercel from "../../assets/images/vercel.svg";
+import supabase from "../../assets/images/supabase.png";
 
 export default function LanguageSection() {
   return (
@@ -123,7 +124,7 @@ export default function LanguageSection() {
                       alt="WordPress"
                     />
                     <div className="flex items-center ml-2">
-                      <h3 className="text-[1rem] sm:text-[1.9rem] md:text-4xl">Git</h3>
+                      <h3 className="text-[1.3rem] sm:text-[1.9rem] md:text-4xl">Git</h3>
                     </div>
                   </div>
                 </div>
@@ -137,6 +138,16 @@ export default function LanguageSection() {
                     />
                     <div className="flex items-center ml-2">
                       <h3 className="text-[1rem] sm:text-[1.9rem] md:text-4xl">Vercel</h3>
+                    </div>
+                  </div>
+                  <div className="w-[50%] md:w-[50%] lg:w-[50%] bg-[#0a0a0a] border border-[#3a3434] rounded-lg shadow-md p-10 flex justify-center ml-5">
+                    <img
+                      className="w-[2.4rem] sm:w-[3.1rem] md:w-[3.3rem]"
+                      src={supabase}
+                      alt="Supabase"
+                    />
+                    <div className="flex items-center ml-2">
+                      <h3 className="text-[1rem] sm:text-[1.9rem] md:text-4xl">Supabase</h3>
                     </div>
                   </div>
                 </div>

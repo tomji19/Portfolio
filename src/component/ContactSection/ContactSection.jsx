@@ -120,7 +120,7 @@ export default function ContactSection() {
                 </ol>
               </div>
 
-              <form className="mt-5 sm:mt-10 sm:w-[100%] md:w-[100%] p-4 border border-[#3a3434] rounded-lg" onSubmit={formik.handleSubmit}>
+              <form className="mt-5 lg:mt-0 sm:mt-10 sm:w-[100%] md:w-[100%] p-4 border border-[#3a3434] rounded-lg" onSubmit={formik.handleSubmit}>
                 {error && <p className="text-red-500">{error}</p>}
                 {success && <p className="text-green-500">Message sent successfully!</p>}
                 <div className="mb-4">

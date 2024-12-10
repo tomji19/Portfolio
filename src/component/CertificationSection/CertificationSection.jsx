@@ -19,7 +19,7 @@ export default function CertificationSection() {
     <section className="px-4 sm:px-8 lg:px-16 py-10">
       <div className="flex flex-col md:flex-row items-center">
         {/* Title */}
-        <div className="mb-8 md:mb-0 md:w-[40%] text-center md:text-start">
+        <div className="hidden sm:hidden md:block mb-8 md:mb-0 md:w-[40%] text-center md:text-start">
           <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-8xl font-bold">
             Certifications
           </h1>
@@ -37,7 +37,7 @@ export default function CertificationSection() {
                 <div key={index} className="w-full flex-shrink-0">
                   <img
                     src={slide}
-                    className="block w-full h-full object-cover" // Ensure images scale properly
+                    className="block w-full h-[14rem] sm:h-[23rem] md:h-[20rem] lg:h-[30rem] object-cover lg:object-contain" // Set a fixed height for all images
                     alt={`Certificate ${index + 1}`}
                   />
                 </div>
