@@ -20,7 +20,7 @@ export default function WebsiteSection() {
       id: 1,
       name: "Nabat Egypt",
       src: nabategypt,
-      url: "nabategypt.net",
+      url: "https://nabategypt.net",
       description:
         "Tailwind CSS, React.js, Javascript(ES6+), Vercel, Firebase, Supabase",
     },
@@ -35,21 +35,21 @@ export default function WebsiteSection() {
       id: 3,
       name: "Atom Clothing Ecommerce Website",
       src: atomclothing,
-      url: "atomclothing.dreamhosters.com",
+      url: "https://atomclothing.dreamhosters.com",
       description: "Wordpress",
     },
     {
       id: 4,
       name: "Cozy Inside Ecommerce Website",
       src: cozyinside,
-      url: "cozyinside.dreamhosters.com",
+      url: "https://cozyinside.dreamhosters.com",
       description: "Wordpress",
     },
     {
       id: 5,
       name: "Living Lightly Ecommerce Website",
       src: livinglightly,
-      url: "livinglight.dreamhosters.com",
+      url: "https://livinglight.dreamhosters.com",
       description: "Wordpress",
     },
     {
@@ -71,14 +71,14 @@ export default function WebsiteSection() {
       name: "Mechanic Hub",
       src: mechanichub,
       description: "Wordpress",
-      url: "mechanichub.dreamhosters.com",
+      url: "https://mechanichub.dreamhosters.com",
     },
     {
       id: 9,
       name: "Hotel Bookers",
       src: hotelbookers,
       description: "Wordpress",
-      url: "hotelbookers.dreamhosters.com",
+      url: "https://hotelbookers.dreamhosters.com",
     },
   ];
   const uiux = [
