@@ -35,21 +35,21 @@ export default function WebsiteSection() {
       id: 3,
       name: "Atom Clothing Ecommerce Website",
       src: atomclothing,
-      url: "https://example.com/nabategypt",
+      url: "atomclothing.dreamhosters.com",
       description: "Wordpress",
     },
     {
       id: 4,
       name: "Cozy Inside Ecommerce Website",
       src: cozyinside,
-      url: "https://example.com/nabategypt",
+      url: "cozyinside.dreamhosters.com",
       description: "Wordpress",
     },
     {
       id: 5,
       name: "Living Lightly Ecommerce Website",
       src: livinglightly,
-      url: "https://example.com/nabategypt",
+      url: "livinglight.dreamhosters.com",
       description: "Wordpress",
     },
     {
@@ -71,13 +71,14 @@ export default function WebsiteSection() {
       name: "Mechanic Hub",
       src: mechanichub,
       description: "Wordpress",
-      url: "https://fabulousmenopause.com/",
+      url: "mechanichub.dreamhosters.com",
     },
     {
       id: 9,
       name: "Hotel Bookers",
       src: hotelbookers,
       description: "Wordpress",
+      url: "hotelbookers.dreamhosters.com",
     },
   ];
   const uiux = [
@@ -165,15 +166,29 @@ export default function WebsiteSection() {
               />
               <div className="p-7 sm:p-7 lg:p-5 flex flex-col justify-between text-center sm:text-left">
                 <div className="flex flex-col">
-                  <h5 className={`${activeCategory === "uiux" ? "text-center" : "text-left"} text-xl sm:text-xl lg:text-4xl`}>
+                  <h5
+                    className={`${
+                      activeCategory === "uiux" ? "text-center" : "text-left"
+                    } text-xl sm:text-xl lg:text-4xl`}
+                  >
                     {item.name}
                   </h5>
 
-                  <p className={`${activeCategory === "uiux" ? "text-center" : "text-left"} text-sm sm:text-lg lg:text-xl text-gray-400 font-[raleway] sm:max-w-[55ch] lg:mb-5`}>
+                  <p
+                    className={`${
+                      activeCategory === "uiux" ? "text-center" : "text-left"
+                    } text-sm sm:text-lg lg:text-xl text-gray-400 font-[raleway] sm:max-w-[55ch] lg:mb-5`}
+                  >
                     {item.description}
                   </p>
                 </div>
-                <div className={`mt-4 sm:mt-2 lg:mt-0 flex ${activeCategory === "uiux" ? "justify-center" : "justify-start"}`}>
+                <div
+                  className={`mt-4 sm:mt-2 lg:mt-0 flex ${
+                    activeCategory === "uiux"
+                      ? "justify-center"
+                      : "justify-start"
+                  }`}
+                >
                   <a
                     target="_blank"
                     href={item.url}
