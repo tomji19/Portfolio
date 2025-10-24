@@ -12,6 +12,7 @@ import freshcart from "../../assets/images/websiteimages/freshcart.png";
 import fitcoach from "../../assets/images/websiteimages/fitcoach.png";
 import tourify from "../../assets/images/websiteimages/tourify.png";
 import wrapgo from "../../assets/images/websiteimages/wrapgo.png";
+import techzone from "../../assets/images/websiteimages/techzone.png";
 
 export default function WebsiteSection() {
   const [activeCategory, setActiveCategory] = useState("websites");
@@ -20,16 +21,16 @@ export default function WebsiteSection() {
       id: 1,
       name: "Nabat Egypt",
       src: nabategypt,
-      url: "https://nabategypt.net",
+      url: "nabategypt-o1ad.vercel.app",
       description:
         "Tailwind CSS, React.js, Javascript(ES6+), Vercel, Firebase, Supabase",
     },
     {
       id: 2,
-      name: "Fresh Cart",
-      src: freshcart,
-      url: "https://example.com/nabategypt",
-      description: "Tailwind CSS, React.js, Javascript(ES6+)",
+      name: "Tech Zone",
+      src: techzone,
+      url: "https://teechzone.dreamhosters.com",
+      description: "Tailwind CSS, React.js, Javascript(ES6+), Python, Flask, SQL",
     },
     {
       id: 3,
@@ -40,10 +41,10 @@ export default function WebsiteSection() {
     },
     {
       id: 4,
-      name: "Cozy Inside Ecommerce Website",
-      src: cozyinside,
-      url: "https://cozyinside.dreamhosters.com",
-      description: "Wordpress",
+      name: "Fresh Cart",
+      src: freshcart,
+      url: "https://example.com/nabategypt",
+      description: "Tailwind CSS, React.js, Javascript(ES6+)",
     },
     {
       id: 5,
