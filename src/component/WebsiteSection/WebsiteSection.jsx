@@ -48,38 +48,38 @@ export default function WebsiteSection() {
     },
     {
       id: 5,
-      name: "Living Lightly Ecommerce Website",
-      src: livinglightly,
-      url: "https://livinglight.dreamhosters.com",
-      description: "Wordpress",
-    },
-    {
-      id: 6,
-      name: "Fablousmeno",
-      src: fablousmeno,
-      description: "Wordpress",
-      url: "https://fabulousmenopause.com/",
-    },
-    {
-      id: 7,
-      name: "Quant Strats",
-      src: quantstrats,
-      description: "Wordpress",
-      url: "https://quantstrats.tech/",
-    },
-    {
-      id: 8,
       name: "Mechanic Hub",
       src: mechanichub,
       description: "Wordpress",
       url: "https://mechanichub.dreamhosters.com",
     },
     {
-      id: 9,
+      id: 6,
       name: "Hotel Bookers",
       src: hotelbookers,
       description: "Wordpress",
       url: "https://hotelbookers.dreamhosters.com",
+    },
+    {
+      id: 7,
+      name: "Living Lightly Ecommerce Website",
+      src: livinglightly,
+      url: "https://livinglight.dreamhosters.com",
+      description: "Wordpress",
+    },
+    {
+      id: 8,
+      name: "Fablousmeno",
+      src: fablousmeno,
+      description: "Wordpress",
+      url: "https://fabulousmenopause.com/",
+    },
+    {
+      id: 9,
+      name: "Quant Strats",
+      src: quantstrats,
+      description: "Wordpress",
+      url: "https://quantstrats.tech/",
     },
   ];
   const uiux = [
@@ -153,74 +153,100 @@ export default function WebsiteSection() {
             activeCategory === "websites" ? "lg:grid-cols-2" : "lg:grid-cols-3"
           } gap-8 max-w-full`}
         >
-          {displayedItems.map((item) => (
-            <div
-              key={item.id}
-              className={`${classes.card} ${
-                activeCategory === "uiux" ? "" : "border border-[#3a3434]"
-              } rounded-lg relative mt-5`}
-            >
-              <img
-                className="rounded-t-lg w-full h-[20rem] sm:h-[30rem] lg:h-[40rem] object-contain"
-                src={item.src}
-                alt={`${item.name} website image`}
-              />
-              <div className="p-7 sm:p-7 lg:p-5 flex flex-col justify-between text-center sm:text-left">
-                <div className="flex flex-col">
-                  <h5
-                    className={`${
-                      activeCategory === "uiux" ? "text-center" : "text-left"
-                    } text-xl sm:text-xl lg:text-4xl`}
-                  >
-                    {item.name}
-                  </h5>
-
-                  <p
-                    className={`${
-                      activeCategory === "uiux" ? "text-center" : "text-left"
-                    } text-sm sm:text-lg lg:text-xl text-gray-400 font-[raleway] sm:max-w-[55ch] lg:mb-5`}
-                  >
-                    {item.description}
-                  </p>
+          {displayedItems.map((item) => {
+            const isUnderMaintenance = item.id === 7 || item.id === 8 || item.id === 9;
+            
+            return (
+              <div
+                key={item.id}
+                className={`${classes.card} ${
+                  activeCategory === "uiux" ? "" : "border border-[#3a3434]"
+                } rounded-lg relative mt-5`}
+              >
+                <div className="relative">
+                  <img
+                    className="rounded-t-lg w-full h-[20rem] sm:h-[30rem] lg:h-[40rem] object-contain"
+                    src={item.src}
+                    alt={`${item.name} website image`}
+                  />
+                  {isUnderMaintenance && (
+                    <div className="absolute inset-0 bg-black bg-opacity-75 flex items-center justify-center rounded-t-lg">
+                      <div className="text-white text-center">
+                        <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-2">
+                          Under Maintenance
+                        </h3>
+                        <p className="text-sm sm:text-base lg:text-lg opacity-80">
+                          Coming Soon
+                        </p>
+                      </div>
+                    </div>
+                  )}
                 </div>
-                <div
-                  className={`mt-4 sm:mt-2 lg:mt-0 flex ${
-                    activeCategory === "uiux"
-                      ? "justify-center"
-                      : "justify-start"
-                  }`}
-                >
-                  <a
-                    target="_blank"
-                    href={item.url}
-                    className="relative inline-flex items-center px-8 py-2 sm:px-10 sm:py-3 lg:px-12 lg:py-3 overflow-hidden text-lg sm:text-xl text-white bg-[#ffffff33] rounded-lg hover:text-black group hover:bg-gray-50"
+                <div className="p-7 sm:p-7 lg:p-5 flex flex-col justify-between text-center sm:text-left">
+                  <div className="flex flex-col">
+                    <h5
+                      className={`${
+                        activeCategory === "uiux" ? "text-center" : "text-left"
+                      } text-xl sm:text-xl lg:text-4xl`}
+                    >
+                      {item.name}
+                    </h5>
+
+                    <p
+                      className={`${
+                        activeCategory === "uiux" ? "text-center" : "text-left"
+                      } text-sm sm:text-lg lg:text-xl text-gray-400 font-[raleway] sm:max-w-[55ch] lg:mb-5`}
+                    >
+                      {item.description}
+                    </p>
+                  </div>
+                  <div
+                    className={`mt-4 sm:mt-2 lg:mt-0 flex ${
+                      activeCategory === "uiux"
+                        ? "justify-center"
+                        : "justify-start"
+                    }`}
                   >
-                    <span className="absolute left-0 block w-full h-0 transition-all bg-[#d4a30f] opacity-100 group-hover:h-full top-1/2 group-hover:top-0 duration-900 ease"></span>
-                    <span className="absolute right-0 flex items-center justify-start w-10 h-10 duration-300 transform translate-x-full group-hover:translate-x-0 ease">
-                      <svg
-                        className="w-5 h-5"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        xmlns="http://www.w3.org/2000/svg"
+                    {isUnderMaintenance ? (
+                      <div className="relative inline-flex items-center px-8 py-2 sm:px-10 sm:py-3 lg:px-12 lg:py-3 text-lg sm:text-xl text-gray-500 bg-[#ffffff20] rounded-lg cursor-not-allowed">
+                        <span className="relative">
+                          Under Maintenance
+                        </span>
+                      </div>
+                    ) : (
+                      <a
+                        target="_blank"
+                        href={item.url}
+                        className="relative inline-flex items-center px-8 py-2 sm:px-10 sm:py-3 lg:px-12 lg:py-3 overflow-hidden text-lg sm:text-xl text-white bg-[#ffffff33] rounded-lg hover:text-black group hover:bg-gray-50"
                       >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                          d="M14 5l7 7m0 0l-7 7m7-7H3"
-                        ></path>
-                      </svg>
-                    </span>
-                    <span className="relative">
-                      View&nbsp;
-                      {activeCategory === "websites" ? "Website" : "Mockup"}
-                    </span>
-                  </a>
+                        <span className="absolute left-0 block w-full h-0 transition-all bg-[#d4a30f] opacity-100 group-hover:h-full top-1/2 group-hover:top-0 duration-900 ease"></span>
+                        <span className="absolute right-0 flex items-center justify-start w-10 h-10 duration-300 transform translate-x-full group-hover:translate-x-0 ease">
+                          <svg
+                            className="w-5 h-5"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="2"
+                              d="M14 5l7 7m0 0l-7 7m7-7H3"
+                            ></path>
+                          </svg>
+                        </span>
+                        <span className="relative">
+                          View&nbsp;
+                          {activeCategory === "websites" ? "Website" : "Mockup"}
+                        </span>
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
     </>
