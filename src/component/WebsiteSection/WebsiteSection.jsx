@@ -21,7 +21,7 @@ export default function WebsiteSection() {
       id: 1,
       name: "Nabat Egypt",
       src: nabategypt,
-      url: "nabategypt-o1ad.vercel.app",
+      url: "https://nabategypt.vercel.app/",
       description:
         "Tailwind CSS, React.js, Javascript(ES6+), Vercel, Firebase, Supabase",
     },
