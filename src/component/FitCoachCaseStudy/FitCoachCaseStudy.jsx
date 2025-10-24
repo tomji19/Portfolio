@@ -5,9 +5,9 @@ import fitcoach from "../../assets/images/websiteimages/fitcoachcasestudy.png";
 export default function FitCoachCaseStudy() {
   return (
     <>
-      <section>
-        <div className="container mt-[4rem]">
-          <img src={fitcoach} alt="Fit Coach Case Study Image" />
+      <section className={classes.section}>
+        <div className={classes.container}>
+          <img src={fitcoach} alt="Fit Coach Case Study Image" className={classes.image} />
         </div>
       </section>
     </>
