@@ -43,7 +43,7 @@ export default function WebsiteSection() {
       id: 4,
       name: "Fresh Cart",
       src: freshcart,
-      url: "https://example.com/nabategypt",
+      url: "https://freshcart1-flax.vercel.app/",
       description: "Tailwind CSS, React.js, Javascript(ES6+)",
     },
     {
