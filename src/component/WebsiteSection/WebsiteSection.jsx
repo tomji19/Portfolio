@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import classes from "./WebsiteSection.module.css";
 import atomclothing from "../../assets/images/websiteimages/atomclothing.png";
 import cozyinside from "../../assets/images/websiteimages/cozyinside.png";
+import eacsl from "../../assets/images/websiteimages/eacsl.png";
 import nabategypt from "../../assets/images/websiteimages/nabategypt.png";
 import livinglightly from "../../assets/images/websiteimages/livinglightly.png";
 import fablousmeno from "../../assets/images/websiteimages/fablousmeno.png";
@@ -19,63 +20,71 @@ export default function WebsiteSection() {
   const websites = [
     {
       id: 1,
+      name: "EACSL",
+      src: eacsl,
+      url: "https://splendid-pixie-7510ac.netlify.app",
+      description:
+        "Tailwind CSS, React.js, Javascript(ES6+), Netlify, Supabase, Hostinger",
+    },
+    {
+      id: 2,
       name: "Nabat Egypt",
       src: nabategypt,
       url: "https://nabategypt.vercel.app/",
       description:
-        "Tailwind CSS, React.js, Javascript(ES6+), Vercel, Firebase, Supabase",
-    },
-    {
-      id: 2,
-      name: "Tech Zone",
-      src: techzone,
-      url: "https://teechzone.dreamhosters.com",
-      description: "Tailwind CSS, React.js, Javascript(ES6+), Python, Flask, SQL",
+        "Tailwind CSS, React.js, Javascript(ES6+), Vercel, Supabase",
     },
     {
       id: 3,
+      name: "Tech Zone",
+      src: techzone,
+      url: "https://teechzone.dreamhosters.com",
+      description: "Tailwind CSS, React.js, Javascript(ES6+), Python, Flask, SQL, Dreamhost",
+    },
+    {
+      id: 4,
       name: "Atom Clothing Ecommerce Website",
       src: atomclothing,
       url: "https://atomclothing.dreamhosters.com",
       description: "Wordpress",
     },
     {
-      id: 4,
+      id: 5,
       name: "Fresh Cart",
       src: freshcart,
       url: "https://freshcart1-flax.vercel.app/",
       description: "Tailwind CSS, React.js, Javascript(ES6+)",
     },
     {
-      id: 5,
+      id: 6,
       name: "Mechanic Hub",
       src: mechanichub,
       description: "Wordpress",
       url: "https://mechanichub.dreamhosters.com",
     },
     {
-      id: 6,
+      id: 7,
       name: "Hotel Bookers",
       src: hotelbookers,
       description: "Wordpress",
       url: "https://hotelbookers.dreamhosters.com",
     },
     {
-      id: 7,
+      id: 8,
       name: "Living Lightly Ecommerce Website",
       src: livinglightly,
       url: "https://livinglight.dreamhosters.com",
       description: "Wordpress",
     },
     {
-      id: 8,
+      id: 9,
       name: "Fablousmeno",
       src: fablousmeno,
       description: "Wordpress",
       url: "https://fabulousmenopause.com/",
     },
     {
-      id: 9,
+      id: 10,
       name: "Quant Strats",
       src: quantstrats,
       description: "Wordpress",
@@ -110,7 +119,7 @@ export default function WebsiteSection() {
 
   return (
     <>
-      <section className="px-4 sm:px-8 lg:px-16 relative max-w-full overflow-hidden">
+      <section className="px-4 sm:px-8 lg:px-16 relative max-w-full">
         <ul className="flex flex-wrap justify-center text-xl sm:text-2xl lg:text-4xl font-medium text-center border-b border-[#3a3434] mb-5">
           <li className="me-2">
             <a
@@ -154,7 +163,7 @@ export default function WebsiteSection() {
           } gap-8 max-w-full`}
         >
           {displayedItems.map((item) => {
-            const isUnderMaintenance = item.id === 7 || item.id === 8 || item.id === 9;
+            const isUnderMaintenance = item.id === 8 || item.id === 9 || item.id === 10;
             
             return (
               <div
@@ -165,7 +174,7 @@ export default function WebsiteSection() {
               >
                 <div className="relative">
                   <img
-                    className="rounded-t-lg w-full h-[20rem] sm:h-[30rem] lg:h-[40rem] object-contain"
+                    className="rounded-t-lg w-full h-[15rem] sm:h-[25rem] lg:h-[35rem] object-contain"
                     src={item.src}
                     alt={`${item.name} website image`}
                   />

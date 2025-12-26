@@ -1,33 +1,55 @@
-import { useEffect, useState } from "react";
+import { useRef } from "react";
 import classes from "./HeroSection.module.css";
 import video1 from "../../assets/videos/video1.mp4";
 
 export default function HeroSection() {
+  const scrollAnimationRef = useRef(null);
+
   const scrollToSection = (sectionId, duration) => {
     const section = document.getElementById(sectionId);
-    if (section) {
-      const targetPosition = section.getBoundingClientRect().top + window.scrollY - 120;
-      const startPosition = window.scrollY;
-      const distance = targetPosition - startPosition;
-      let startTime = null;
+    if (!section) return;
 
-      const animation = (currentTime) => {
-        if (startTime === null) startTime = currentTime;
-        const timeElapsed = currentTime - startTime;
-        const run = ease(timeElapsed, startPosition, distance, duration);
-        window.scrollTo(0, run);
-        if (timeElapsed < duration) requestAnimationFrame(animation);
-      };
-
-      requestAnimationFrame(animation);
+    // Cancel any existing scroll animation
+    if (scrollAnimationRef.current) {
+      cancelAnimationFrame(scrollAnimationRef.current);
     }
-  };
 
-  const ease = (t, b, c, d) => {
-    t /= d / 2;
-    if (t < 1) return (c / 2) * t * t + b;
-    t--;
-    return (-c / 2) * (t * (t - 2) - 1) + b;
+    const targetPosition = section.getBoundingClientRect().top + window.scrollY - 120;
+    const startPosition = window.scrollY;
+    const distance = targetPosition - startPosition;
+
+    // Always use custom animation for smooth, controlled scrolling
+    let startTime = null;
+
+    const animation = (currentTime) => {
+      if (startTime === null) startTime = currentTime;
+      const timeElapsed = currentTime - startTime;
+      const progress = Math.min(timeElapsed / duration, 1);
+      
+      // Ease in-out cubic function for smooth animation
+      const ease = progress < 0.5
+        ? 4 * progress * progress * progress
+        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+      
+      const run = startPosition + distance * ease;
+      window.scrollTo({
+        top: run,
+        behavior: 'auto' // Use 'auto' to prevent conflicts with our custom animation
+      });
+
+      if (progress < 1) {
+        scrollAnimationRef.current = requestAnimationFrame(animation);
+      } else {
+        // Ensure we end exactly at target position
+        window.scrollTo({
+          top: targetPosition,
+          behavior: 'auto'
+        });
+        scrollAnimationRef.current = null;
+      }
+    };
+
+    scrollAnimationRef.current = requestAnimationFrame(animation);
   };
 
   return (
@@ -51,7 +73,7 @@ export default function HeroSection() {
             href="#websites"
             onClick={(e) => {
               e.preventDefault();
-              scrollToSection('websites', 1000);
+              scrollToSection('websites', 800);
             }}
             className="relative text-2xl inline-flex items-center px-12 py-3 overflow-hidden text-white bg-[#ffffff33] rounded-lg hover:text-black group hover:bg-gray-50"
           >

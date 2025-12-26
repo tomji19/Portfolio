@@ -1,40 +1,68 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import classes from "./Navbar.module.css";
 import logonobackgroundwhite from "../../assets/images/logonobackgroundwhite.png";
 
-const scrollToSection = (id, duration, closeMenu = null) => {
+const scrollToSection = (id, duration, closeMenu = null, animationRef = null) => {
   const target = document.getElementById(id);
-  if (target) {
-    let offset = 175;
-    if (id === "contact-section") {
-      offset = 110;
-    }
+  if (!target) return;
 
-    const targetPosition =
-      target.getBoundingClientRect().top + window.pageYOffset - offset;
-    const startPosition = window.pageYOffset;
-    const distance = targetPosition - startPosition;
-    let startTime = null;
+  // Cancel any existing scroll animation
+  if (animationRef?.current) {
+    cancelAnimationFrame(animationRef.current);
+  }
 
-    const animation = (currentTime) => {
-      if (startTime === null) startTime = currentTime;
-      const timeElapsed = currentTime - startTime;
-      const run = ease(timeElapsed, startPosition, distance, duration);
-      window.scrollTo(0, run);
-      if (timeElapsed < duration) requestAnimationFrame(animation);
+  let offset = 175;
+  if (id === "contact-section") {
+    offset = 110;
+  }
 
-      if (timeElapsed >= duration && closeMenu) {
+  const targetPosition = target.getBoundingClientRect().top + window.scrollY - offset;
+  const startPosition = window.scrollY;
+  const distance = targetPosition - startPosition;
+
+  // Always use custom animation for smooth, controlled scrolling
+  let startTime = null;
+
+  const animation = (currentTime) => {
+    if (startTime === null) startTime = currentTime;
+    const timeElapsed = currentTime - startTime;
+    const progress = Math.min(timeElapsed / duration, 1);
+    
+    // Ease in-out cubic function for smooth animation
+    const ease = progress < 0.5
+      ? 4 * progress * progress * progress
+      : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+    
+    const run = startPosition + distance * ease;
+    window.scrollTo({
+      top: run,
+      behavior: 'auto' // Use 'auto' to prevent conflicts with our custom animation
+    });
+
+    if (progress < 1) {
+      if (animationRef) {
+        animationRef.current = requestAnimationFrame(animation);
+      } else {
+        requestAnimationFrame(animation);
+      }
+    } else {
+      // Ensure we end exactly at target position
+      window.scrollTo({
+        top: targetPosition,
+        behavior: 'auto'
+      });
+      if (animationRef) {
+        animationRef.current = null;
+      }
+      if (closeMenu) {
         closeMenu(false);
       }
-    };
+    }
+  };
 
-    const ease = (t, b, c, d) => {
-      t /= d / 2;
-      if (t < 1) return (c / 2) * t * t + b;
-      t--;
-      return (-c / 2) * (t * (t - 2) - 1) + b;
-    };
-
+  if (animationRef) {
+    animationRef.current = requestAnimationFrame(animation);
+  } else {
     requestAnimationFrame(animation);
   }
 };
@@ -43,6 +71,7 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [showScrollButton, setShowScrollButton] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const scrollAnimationRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -61,15 +90,57 @@ export default function Navbar() {
     };
   }, []);
 
+  // Prevent body scroll when mobile menu is open
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMobileMenuOpen]);
+
   const scrollToTop = () => {
-    const scrollStep = -window.scrollY / (500 / 15);
-    const scrollInterval = setInterval(() => {
-      if (window.scrollY !== 0) {
-        window.scrollBy(0, scrollStep);
+    // Cancel any existing scroll animation
+    if (scrollAnimationRef.current) {
+      cancelAnimationFrame(scrollAnimationRef.current);
+    }
+
+    // Always use custom animation for smooth, controlled scrolling
+    const startPosition = window.scrollY;
+    const distance = -startPosition;
+    const duration = 600;
+    let startTime = null;
+
+    const animation = (currentTime) => {
+      if (startTime === null) startTime = currentTime;
+      const timeElapsed = currentTime - startTime;
+      const progress = Math.min(timeElapsed / duration, 1);
+      
+      // Ease out cubic function for smooth animation
+      const ease = 1 - Math.pow(1 - progress, 3);
+      const run = startPosition + distance * ease;
+      
+      window.scrollTo({
+        top: run,
+        behavior: 'auto' // Use 'auto' to prevent conflicts with our custom animation
+      });
+      
+      if (progress < 1) {
+        scrollAnimationRef.current = requestAnimationFrame(animation);
       } else {
-        clearInterval(scrollInterval);
+        // Ensure we end exactly at top
+        window.scrollTo({
+          top: 0,
+          behavior: 'auto'
+        });
+        scrollAnimationRef.current = null;
       }
-    }, 15);
+    };
+
+    scrollAnimationRef.current = requestAnimationFrame(animation);
   };
 
   const toggleMobileMenu = () => {
@@ -109,7 +180,7 @@ export default function Navbar() {
               href="#about-section"
               onClick={(e) => {
                 e.preventDefault();
-                scrollToSection("about-section", 1000);
+                scrollToSection("about-section", 800, null, scrollAnimationRef);
               }}
               className="relative cursor inline-flex items-center px-12 py-3 overflow-hidden text-2xl text-whites rounded-lg hover:text-black group hover:bg-gray-50"
             >
@@ -137,7 +208,7 @@ export default function Navbar() {
               href="#contact-section"
               onClick={(e) => {
                 e.preventDefault();
-                scrollToSection("contact-section", 1000);
+                scrollToSection("contact-section", 800, null, scrollAnimationRef);
               }}
               className="relative inline-flex items-center px-12 py-3 overflow-hidden text-2xl text-whites rounded-lg hover:text-black group hover:bg-gray-50"
             >
@@ -165,18 +236,18 @@ export default function Navbar() {
 
         {/* Mobile Menu Overlay */}
         {isMobileMenuOpen && (
-          <div className="md:hidden fixed inset-0 bg-black bg-opacity-80 z-40 flex flex-col justify-center items-start mt-[10.4rem]">
+          <div className="md:hidden fixed inset-0 bg-black bg-opacity-80 z-40 flex flex-col justify-center items-start mt-[10.4rem] overflow-y-auto">
             <ul
               className={`${classes.linkContainer} ${
                 isScrolled ? "bg-[rgba(0,0,0,0.9)]" : "bg-transparent"
-              } transition-colors duration-500 space-y-6 w-[100rem] p-5 pl-10`}
+              } transition-colors duration-500 space-y-6 w-full p-5 pl-10`}
             >
               <li>
                 <a
                   href="#about-section"
                   onClick={(e) => {
                     e.preventDefault();
-                    scrollToSection("about-section", 1000, setIsMobileMenuOpen);
+                    scrollToSection("about-section", 800, setIsMobileMenuOpen, scrollAnimationRef);
                   }}
                   className="text-white text-3xl hover:text-[#d4a30f] transition"
                 >
@@ -190,8 +261,9 @@ export default function Navbar() {
                     e.preventDefault();
                     scrollToSection(
                       "contact-section",
-                      1000,
-                      setIsMobileMenuOpen
+                      800,
+                      setIsMobileMenuOpen,
+                      scrollAnimationRef
                     );
                   }}
                   className="text-white text-3xl hover:text-[#d4a30f] transition"
