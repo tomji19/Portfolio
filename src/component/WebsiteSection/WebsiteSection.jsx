@@ -160,7 +160,7 @@ export default function WebsiteSection() {
         <div
           className={`${classes.container} grid grid-cols-1 sm:grid-cols-2 ${
             activeCategory === "websites" ? "lg:grid-cols-2" : "lg:grid-cols-3"
-          } gap-8 max-w-full`}
+          } gap-6 sm:gap-8 max-w-full`}
         >
           {displayedItems.map((item) => {
             const isUnderMaintenance = item.id === 8 || item.id === 9 || item.id === 10;
@@ -172,9 +172,9 @@ export default function WebsiteSection() {
                   activeCategory === "uiux" ? "" : "border border-[#3a3434]"
                 } rounded-lg relative mt-5`}
               >
-                <div className="relative">
+                <div className="relative w-full">
                   <img
-                    className="rounded-t-lg w-full h-[15rem] sm:h-[25rem] lg:h-[35rem] object-contain"
+                    className="rounded-t-lg w-full h-[28rem] sm:h-[30rem] lg:h-[35rem] object-contain bg-[#0a0a0a]"
                     src={item.src}
                     alt={`${item.name} website image`}
                   />

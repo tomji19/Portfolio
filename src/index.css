@@ -37,6 +37,13 @@ body {
   overflow-y: auto;
 }
 
+/* Safe area padding for mobile bottom navigation */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
 .container {
   @apply flex flex-wrap;
 }
