@@ -8,6 +8,13 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+
+# Large AI showcase videos — hosted on Google Drive (see WebsiteSection.jsx)
+src/assets/videos/first.mp4
+src/assets/videos/second.mp4
+src/assets/videos/third.mp4
+src/assets/videos/fourth.mp4
+
 dist
 dist-ssr
 *.local

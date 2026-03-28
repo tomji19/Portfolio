@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import classes from "./WebsiteSection.module.css";
 import atomclothing from "../../assets/images/websiteimages/atomclothing.png";
 import cozyinside from "../../assets/images/websiteimages/cozyinside.png";
@@ -14,6 +14,13 @@ import fitcoach from "../../assets/images/websiteimages/fitcoach.png";
 import tourify from "../../assets/images/websiteimages/tourify.png";
 import wrapgo from "../../assets/images/websiteimages/wrapgo.png";
 import techzone from "../../assets/images/websiteimages/techzone.png";
+const driveEmbed = (fileId) =>
+  `https://drive.google.com/file/d/${fileId}/preview`;
+
+const firstVideoSrc = driveEmbed("1IOHLFg56RzKpOLjTqMZKgReh4tyHrRQY");
+const secondVideoSrc = driveEmbed("1RuyolmZMfc-HV1TC5BjHzt8iykYZS8Zt");
+const thirdVideoSrc = driveEmbed("1Ld8jVQvZcvV8g_PCdzQ4rp4z4wLIkJku");
+const fourthVideoSrc = driveEmbed("1l3NOKKmQs_Wog5-VcNwq2ffXq1EILVas");
 
 export default function WebsiteSection() {
   const [activeCategory, setActiveCategory] = useState("websites");
@@ -114,13 +121,40 @@ export default function WebsiteSection() {
       url: "/wrapandgo",
     },
   ];
+  const aiVideos = [
+    {
+      id: 1,
+      name: "AI Video 01",
+      src: firstVideoSrc,
+    },
+    {
+      id: 2,
+      name: "AI Video 02",
+      src: secondVideoSrc,
+    },
+    {
+      id: 3,
+      name: "AI Video 03",
+      src: thirdVideoSrc,
+    },
+    {
+      id: 4,
+      name: "AI Video 04",
+      src: fourthVideoSrc,
+    },
+  ];
 
-  const displayedItems = activeCategory === "websites" ? websites : uiux;
+  const displayedItems =
+    activeCategory === "websites"
+      ? websites
+      : activeCategory === "uiux"
+      ? uiux
+      : aiVideos;
 
   return (
     <>
-      <section className="px-4 sm:px-8 lg:px-16 relative max-w-full">
-        <ul className="flex flex-wrap justify-center text-xl sm:text-2xl lg:text-4xl font-medium text-center border-b border-[#3a3434] mb-5">
+      <section className="px-4 sm:px-8 lg:px-12 relative max-w-full">
+        <ul className="flex flex-wrap justify-center text-xl sm:text-2xl lg:text-3xl font-medium text-center border-b border-[#3a3434] mb-8">
           <li className="me-2">
             <a
               id="websites"
@@ -129,7 +163,7 @@ export default function WebsiteSection() {
                 e.preventDefault();
                 setActiveCategory("websites");
               }}
-              className={`inline-block p-4 rounded-t-lg ${
+              className={`inline-block px-4 py-3 sm:px-5 sm:py-4 rounded-t-lg transition-colors duration-300 ${
                 activeCategory === "websites"
                   ? "bg-[#d4a30f] text-black"
                   : "text-white"
@@ -146,7 +180,7 @@ export default function WebsiteSection() {
                 e.preventDefault();
                 setActiveCategory("uiux");
               }}
-              className={`inline-block p-4 rounded-t-lg ${
+              className={`inline-block px-4 py-3 sm:px-5 sm:py-4 rounded-t-lg transition-colors duration-300 ${
                 activeCategory === "uiux"
                   ? "bg-[#d4a30f] text-black"
                   : "text-white"
@@ -155,33 +189,87 @@ export default function WebsiteSection() {
               UI/UX
             </a>
           </li>
+          <li className="me-2">
+            <a
+              id="aivideos"
+              href="#"
+              onClick={(e) => {
+                e.preventDefault();
+                setActiveCategory("aivideos");
+              }}
+              className={`inline-block px-4 py-3 sm:px-5 sm:py-4 rounded-t-lg transition-colors duration-300 ${
+                activeCategory === "aivideos"
+                  ? "bg-[#d4a30f] text-black"
+                  : "text-white"
+              }`}
+            >
+              AI Videos
+            </a>
+          </li>
         </ul>
 
         <div
-          className={`${classes.container} grid grid-cols-1 sm:grid-cols-2 ${
-            activeCategory === "websites" ? "lg:grid-cols-2" : "lg:grid-cols-3"
-          } gap-6 sm:gap-8 max-w-full`}
+          className={`${classes.container} grid max-w-full ${
+            activeCategory === "aivideos"
+              ? "grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 w-full max-w-8xl mx-auto"
+              : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7"
+          }`}
         >
-          {displayedItems.map((item) => {
-            const isUnderMaintenance = item.id === 8 || item.id === 9 || item.id === 10;
-            
+          {displayedItems.map((item, index) => {
+            const isWebsite = activeCategory === "websites";
+            const isUnderMaintenance =
+              isWebsite && (item.id === 8 || item.id === 9 || item.id === 10);
+            const isUiUx = activeCategory === "uiux";
+            const isAiVideos = activeCategory === "aivideos";
+            const useTabSlide = isWebsite || isAiVideos;
+
             return (
               <div
-                key={item.id}
+                key={`${activeCategory}-${item.id}`}
                 className={`${classes.card} ${
-                  activeCategory === "uiux" ? "" : "border border-[#3a3434]"
-                } rounded-lg relative mt-5`}
+                  useTabSlide ? classes.tabCardSlide : ""
+                } ${
+                  isUiUx
+                    ? "border-0 bg-transparent"
+                    : "border border-[#3a3434] bg-[#0f0f0f] hover:border-[#d4a30f70] transition-colors duration-300"
+                } group rounded-xl relative mt-2 overflow-hidden`}
+                style={
+                  useTabSlide
+                    ? { animationDelay: `${index * 0.07}s` }
+                    : undefined
+                }
               >
-                <div className="relative w-full">
-                  <img
-                    className="rounded-t-lg w-full h-[28rem] sm:h-[30rem] lg:h-[35rem] object-contain bg-[#0a0a0a]"
-                    src={item.src}
-                    alt={`${item.name} website image`}
-                  />
+                <div
+                  className={`relative w-full rounded-t-xl ${
+                    isUiUx ? "overflow-visible" : "overflow-hidden"
+                  }`}
+                >
+                  {isAiVideos ? (
+                    <div className={classes.driveEmbedWrap}>
+                      <iframe
+                        title={item.name}
+                        className={classes.driveEmbedFrame}
+                        src={item.src}
+                        allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                        allowFullScreen
+                        loading="lazy"
+                      />
+                    </div>
+                  ) : (
+                    <img
+                      className={`w-full h-64 sm:h-72 lg:h-96 transition-transform duration-300 ${
+                        isUiUx
+                          ? "object-contain object-center scale-100 bg-transparent p-4"
+                          : "object-cover object-center scale-100 bg-[#0a0a0a]"
+                      }`}
+                      src={item.src}
+                      alt={`${item.name} website image`}
+                    />
+                  )}
                   {isUnderMaintenance && (
                     <div className="absolute inset-0 bg-black bg-opacity-75 flex items-center justify-center rounded-t-lg">
                       <div className="text-white text-center">
-                        <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-2">
+                        <h3 className="text-xl sm:text-2xl lg:text-2xl font-bold mb-2">
                           Under Maintenance
                         </h3>
                         <p className="text-sm sm:text-base lg:text-lg opacity-80">
@@ -191,68 +279,57 @@ export default function WebsiteSection() {
                     </div>
                   )}
                 </div>
-                <div className="p-7 sm:p-7 lg:p-5 flex flex-col justify-between text-center sm:text-left">
-                  <div className="flex flex-col">
-                    <h5
-                      className={`${
-                        activeCategory === "uiux" ? "text-center" : "text-left"
-                      } text-xl sm:text-xl lg:text-4xl`}
-                    >
-                      {item.name}
-                    </h5>
-
-                    <p
-                      className={`${
-                        activeCategory === "uiux" ? "text-center" : "text-left"
-                      } text-sm sm:text-lg lg:text-xl text-gray-400 font-[raleway] sm:max-w-[55ch] lg:mb-5`}
-                    >
-                      {item.description}
-                    </p>
-                  </div>
+                {!isAiVideos && (
                   <div
-                    className={`mt-4 sm:mt-2 lg:mt-0 flex ${
-                      activeCategory === "uiux"
-                        ? "justify-center"
-                        : "justify-start"
+                    className={`p-5 sm:p-6 lg:p-5 flex flex-col justify-between text-center sm:text-left min-h-[210px] transition-all duration-300 ${
+                      isUiUx ? "group-hover:-translate-y-1" : ""
                     }`}
                   >
-                    {isUnderMaintenance ? (
-                      <div className="relative inline-flex items-center px-8 py-2 sm:px-10 sm:py-3 lg:px-12 lg:py-3 text-lg sm:text-xl text-gray-500 bg-[#ffffff20] rounded-lg cursor-not-allowed">
-                        <span className="relative">
-                          Under Maintenance
-                        </span>
-                      </div>
-                    ) : (
-                      <a
-                        target="_blank"
-                        href={item.url}
-                        className="relative inline-flex items-center px-8 py-2 sm:px-10 sm:py-3 lg:px-12 lg:py-3 overflow-hidden text-lg sm:text-xl text-white bg-[#ffffff33] rounded-lg hover:text-black group hover:bg-gray-50"
+                    <div className="flex flex-col">
+                      <h5
+                        className={`${
+                          activeCategory === "uiux" ? "text-center" : "text-left"
+                        } text-2xl sm:text-3xl lg:text-3xl font-semibold leading-tight`}
                       >
-                        <span className="absolute left-0 block w-full h-0 transition-all bg-[#d4a30f] opacity-100 group-hover:h-full top-1/2 group-hover:top-0 duration-900 ease"></span>
-                        <span className="absolute right-0 flex items-center justify-start w-10 h-10 duration-300 transform translate-x-full group-hover:translate-x-0 ease">
-                          <svg
-                            className="w-5 h-5"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth="2"
-                              d="M14 5l7 7m0 0l-7 7m7-7H3"
-                            ></path>
-                          </svg>
-                        </span>
-                        <span className="relative">
-                          View&nbsp;
-                          {activeCategory === "websites" ? "Website" : "Mockup"}
-                        </span>
-                      </a>
-                    )}
+                        {item.name}
+                      </h5>
+
+                      <p
+                        className={`${
+                          activeCategory === "uiux" ? "text-center" : "text-left"
+                        } text-base sm:text-lg lg:text-lg text-gray-300 font-[raleway] mt-3 sm:max-w-[55ch] lg:mb-4`}
+                      >
+                        {item.description}
+                      </p>
+                    </div>
+                    <div
+                      className={`mt-4 sm:mt-5 lg:mt-auto flex ${
+                        activeCategory === "uiux"
+                          ? "justify-center"
+                          : "justify-start"
+                      }`}
+                    >
+                      {isUnderMaintenance ? (
+                        <div className="relative inline-flex items-center px-5 py-2 sm:px-6 sm:py-2.5 lg:px-6 lg:py-2.5 text-sm sm:text-base text-gray-500 bg-[#ffffff20] rounded-lg cursor-not-allowed">
+                          <span className="relative">
+                            Under Maintenance
+                          </span>
+                        </div>
+                      ) : (
+                        <a
+                          target="_blank"
+                          href={item.url}
+                          className="inline-flex items-center px-5 py-2 sm:px-6 sm:py-2.5 lg:px-6 lg:py-2.5 text-base sm:text-lg text-white bg-[#ffffff24] rounded-lg hover:text-black hover:bg-[#d4a30f] transition-colors duration-300"
+                        >
+                          <span>
+                            View&nbsp;
+                            {activeCategory === "websites" ? "Website" : "Mockup"}
+                          </span>
+                        </a>
+                      )}
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
             );
           })}
