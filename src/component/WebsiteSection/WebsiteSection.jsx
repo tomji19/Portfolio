@@ -29,7 +29,7 @@ export default function WebsiteSection() {
       id: 1,
       name: "EACSL",
       src: eacsl,
-      url: "https://splendid-pixie-7510ac.netlify.app",
+      url: "https://eacsl.net",
       description:
         "Tailwind CSS, React.js, Javascript(ES6+), Netlify, Supabase, Hostinger",
     },
