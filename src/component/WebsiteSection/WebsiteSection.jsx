@@ -29,7 +29,7 @@ export default function WebsiteSection() {
       id: 1,
       name: "Dr. Wael A.Al-Dakroury",
       src: drwael,
-      url: "https://drwaekdk.com",
+      url: "https://drwaeldk.com",
       description:
         "Tailwind CSS, React.js, Javascript(ES6+), Vercel, Supabase",
     },
