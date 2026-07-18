@@ -9,7 +9,7 @@ import fablousmeno from "../../assets/images/websiteimages/fablousmeno.png";
 import quantstrats from "../../assets/images/websiteimages/quantstrats.png";
 import mechanichub from "../../assets/images/websiteimages/mechanichub.png";
 import hotelbookers from "../../assets/images/websiteimages/hotelbookers.png";
-import freshcart from "../../assets/images/websiteimages/freshcart.png";
+import drwael from "../../assets/images/websiteimages/drwael.png";
 import fitcoach from "../../assets/images/websiteimages/fitcoach.png";
 import tourify from "../../assets/images/websiteimages/tourify.png";
 import wrapgo from "../../assets/images/websiteimages/wrapgo.png";
@@ -27,19 +27,19 @@ export default function WebsiteSection() {
   const websites = [
     {
       id: 1,
+      name: "Dr. Wael A.Al-Dakroury",
+      src: drwael,
+      url: "https://drwaekdk.com",
+      description:
+        "Tailwind CSS, React.js, Javascript(ES6+), Vercel, Supabase",
+    },
+    {
+      id: 2,
       name: "EACSL",
       src: eacsl,
       url: "https://eacsl.net",
       description:
         "Tailwind CSS, React.js, Javascript(ES6+), Netlify, Supabase, Hostinger",
-    },
-    {
-      id: 2,
-      name: "Nabat Egypt",
-      src: nabategypt,
-      url: "https://nabategypt.vercel.app/",
-      description:
-        "Tailwind CSS, React.js, Javascript(ES6+), Vercel, Supabase",
     },
     {
       id: 3,
@@ -50,17 +50,18 @@ export default function WebsiteSection() {
     },
     {
       id: 4,
+      name: "Nabat Egypt",
+      src: nabategypt,
+      url: "https://nabategypt.vercel.app/",
+      description:
+        "Tailwind CSS, React.js, Javascript(ES6+), Vercel, Supabase",
+    },
+    {
+      id: 5,
       name: "Atom Clothing Ecommerce Website",
       src: atomclothing,
       url: "https://atomclothing.dreamhosters.com",
       description: "Wordpress",
-    },
-    {
-      id: 5,
-      name: "Fresh Cart",
-      src: freshcart,
-      url: "https://freshcart1-flax.vercel.app/",
-      description: "Tailwind CSS, React.js, Javascript(ES6+)",
     },
     {
       id: 6,
