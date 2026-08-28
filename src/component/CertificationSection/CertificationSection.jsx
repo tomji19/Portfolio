@@ -2,6 +2,7 @@ import { useState } from "react";
 import certificate from "../../assets/images/certificate.jpeg";
 import certificate2 from "../../assets/images/certificate2.png";
 import certificate3 from "../../assets/images/certificate3.png";
+import Button from "../ui/Button";
 
 export default function CertificationSection() {
   const [currentSlide, setCurrentSlide] = useState(0); // State to track the current slide
@@ -20,7 +21,7 @@ export default function CertificationSection() {
       <div className="flex flex-col md:flex-row items-center">
         {/* Title */}
         <div className="hidden sm:hidden md:block mb-8 md:mb-0 md:w-[40%] text-center md:text-start">
-          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-8xl font-bold">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-8xl">
             Certifications
           </h1>
         </div>
@@ -46,16 +47,20 @@ export default function CertificationSection() {
           </div>
 
           {/* Previous Button */}
-          <button
+          <Button
             type="button"
+            variant="icon"
+            size="md"
             onClick={prevSlide}
-            className="absolute top-1/2 left-2 sm:left-0 z-30 flex items-center justify-center h-8 sm:h-12 w-8 sm:w-12 rounded-full bg-white/50 group hover:bg-[#d4a30f] -translate-y-1/2"
+            aria-label="Previous certificate"
+            className="absolute top-1/2 left-2 sm:left-0 z-30 -translate-y-1/2"
           >
             <svg
-              className="w-6 h-6 text-black"
+              className="w-4 h-4"
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 6 10"
+              aria-hidden="true"
             >
               <path
                 stroke="currentColor"
@@ -65,19 +70,22 @@ export default function CertificationSection() {
                 d="M5 1 1 5l4 4"
               />
             </svg>
-          </button>
+          </Button>
 
-          {/* Next Button */}
-          <button
+          <Button
             type="button"
+            variant="icon"
+            size="md"
             onClick={nextSlide}
-            className="absolute top-1/2 right-2 sm:right-0 z-30 flex items-center justify-center h-8 sm:h-12 w-8 sm:w-12 rounded-full bg-white/50 group hover:bg-[#d4a30f] -translate-y-1/2"
+            aria-label="Next certificate"
+            className="absolute top-1/2 right-2 sm:right-0 z-30 -translate-y-1/2"
           >
             <svg
-              className="w-6 h-6 text-black"
+              className="w-4 h-4"
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 6 10"
+              aria-hidden="true"
             >
               <path
                 stroke="currentColor"
@@ -87,7 +95,7 @@ export default function CertificationSection() {
                 d="M1 9l4-4-4-4"
               />
             </svg>
-          </button>
+          </Button>
         </div>
       </div>
     </section>

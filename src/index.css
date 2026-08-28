@@ -3,17 +3,11 @@
 @tailwind utilities;
 
 html {
-  scroll-behavior: smooth;
+  /* Native JS smooth scroll handles nav; avoid double-smoothing jank on mobile */
+  scroll-behavior: auto;
   overflow-x: hidden;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-}
-
-@font-face {
-  font-family: "BebasNeue";
-  src: url("../../assets/fonts/BebasNeue-Regular.ttf");
-  font-weight: normal;
-  font-style: normal;
 }
 
 body {
@@ -23,11 +17,25 @@ body {
   padding: 0;
   box-sizing: border-box;
   font-family: "BebasNeue", "Poppins";
+  font-weight: 400;
+  text-shadow: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   position: relative;
   width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 400;
+  text-shadow: none;
 }
 
 #root {

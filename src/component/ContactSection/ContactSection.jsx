@@ -2,6 +2,7 @@ import { useState } from "react";
 import * as Yup from "yup";
 import { useFormik } from "formik";
 import classes from "./ContactSection.module.css";
+import Button from "../ui/Button";
 
 
 export default function ContactSection() {
@@ -65,30 +66,15 @@ export default function ContactSection() {
                     <h3 className="text-[1.9rem] sm:text-[1.7rem] md:text-[1.8rem] mb-3 mt-1 text-[#d4a30f]">
                       (+20)1270545289
                     </h3>
-                    <a
-                    target="_blank"
+                    <Button
+                      as="a"
                       href="https://wa.me/201270545289"
-                      className="relative inline-flex items-center px-7 py-2 sm:px-12 sm:py-2 overflow-hidden text-xl text-white bg-[#ffffff33] rounded-lg hover:text-black group hover:bg-gray-50"
+                      target="_blank"
+                      rel="noreferrer"
+                      size="md"
                     >
-                      <span className="absolute left-0 block w-full h-0 transition-all bg-[#d4a30f] opacity-100 group-hover:h-full top-1/2 group-hover:top-0 duration-900 ease"></span>
-                      <span className="absolute right-0 flex items-center justify-start w-10 h-10 duration-300 transform translate-x-full group-hover:translate-x-0 ease">
-                        <svg
-                          className="w-5 h-5"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                            d="M14 5l7 7m0 0l-7 7m7-7H3"
-                          ></path>
-                        </svg>
-                      </span>
-                      <span className="relative text-[1.2rem]">Contact me on Whatsapp</span>
-                    </a>
+                      Contact me on WhatsApp
+                    </Button>
                   </li>
                   <li className="mb-10 ms-4">
                     <div className="absolute w-3 h-3 bg-[#3a3434] rounded-full mt-1.5 -start-1.5 border border-[#3a3434]"></div>
@@ -171,26 +157,9 @@ export default function ContactSection() {
                     <p className="text-red-500">{formik.errors.message}</p>
                   ) : null}
                 </div>
-                <button type="submit" className="relative inline-flex items-center px-12 py-2 overflow-hidden text-xl text-white bg-[#ffffff33] rounded-lg hover:text-black group hover:bg-gray-50">
-                  <span className="absolute left-0 block w-full h-0 transition-all bg-[#d4a30f] opacity-100 group-hover:h-full top-1/2 group-hover:top-0 duration-900 ease"></span>
-                  <span className="absolute right-0 flex items-center justify-start w-10 h-10 duration-300 transform translate-x-full group-hover:translate-x-0 ease">
-                    <svg
-                      className="w-5 h-5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M14 5l7 7m0 0l-7 7m7-7H3"
-                      ></path>
-                    </svg>
-                  </span>
-                  <span className="relative">Message me</span>
-                </button>
+                <Button type="submit" size="md">
+                  Message me
+                </Button>
               </form>
             </div>
           </div>
