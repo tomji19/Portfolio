@@ -66,7 +66,7 @@ export default function WebsiteSection() {
       id: 3,
       name: "Tech Zone",
       src: techzone,
-      url: "https://teechzone.dreamhosters.com",
+      url: "https://techzone-beryl.vercel.app/",
       description: "Tailwind CSS, React.js, Javascript(ES6+), Python, Flask, SQL, Dreamhost",
     },
     {
