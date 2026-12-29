@@ -1,58 +1,56 @@
 const OFFSETS = {
-  "contact-section": { desktop: 110, mobile: 24 },
-  websites: { desktop: 120, mobile: 24 },
-  "about-section": { desktop: 175, mobile: 24 },
-  default: { desktop: 120, mobile: 24 },
+  default: {
+    desktop: 110,
+    mobile: 16,
+  },
 };
+
+const prefersReducedMotion = () =>
+  typeof window < "u" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let animationFrameId = null;
 
 const isMobile = () =>
-  typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
+  typeof window < "u" && window.matchMedia("(max-width: 767px)").matches;
 
-// Ease-out cubic: starts moving immediately, settles smoothly
-const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+const easeOutCubic = (e) => 1 - Math.pow(1 - e, 3);
 
-function animateScrollTo(targetY) {
-  if (animationFrameId != null) {
-    cancelAnimationFrame(animationFrameId);
-    animationFrameId = null;
+function animateScrollTo(e) {
+  animationFrameId != null &&
+    (cancelAnimationFrame(animationFrameId), (animationFrameId = null));
+  const t = window.scrollY;
+  const n = e - t;
+  if (Math.abs(n) < 1) return;
+  if (prefersReducedMotion()) {
+    window.scrollTo(0, e);
+    return;
   }
-
-  const startY = window.scrollY;
-  const distance = targetY - startY;
-  if (Math.abs(distance) < 1) return;
-
-  const duration = isMobile() ? 450 : 700;
-  let startTime = null;
-
-  const step = (now) => {
-    if (startTime == null) startTime = now;
-    const progress = Math.min((now - startTime) / duration, 1);
-    const y = startY + distance * easeOutCubic(progress);
-
-    window.scrollTo(0, y);
-
-    if (progress < 1) {
-      animationFrameId = requestAnimationFrame(step);
-    } else {
-      window.scrollTo(0, targetY);
-      animationFrameId = null;
-    }
+  const r = isMobile() ? 450 : 700;
+  let l = null;
+  const i = (o) => {
+    l == null && (l = o);
+    const a = Math.min((o - l) / r, 1);
+    const s = t + n * easeOutCubic(a);
+    window.scrollTo(0, s);
+    a < 1
+      ? (animationFrameId = requestAnimationFrame(i))
+      : (window.scrollTo(0, e), (animationFrameId = null));
   };
-
-  animationFrameId = requestAnimationFrame(step);
+  animationFrameId = requestAnimationFrame(i);
 }
 
-export function scrollToSection(id) {
-  const target = document.getElementById(id);
-  if (!target) return;
-
-  const offsets = OFFSETS[id] || OFFSETS.default;
-  const offset = isMobile() ? offsets.mobile : offsets.desktop;
-  const top = target.getBoundingClientRect().top + window.scrollY - offset;
-
-  animateScrollTo(top);
+export function scrollToSection(e) {
+  const t = document.getElementById(e);
+  if (!t) return;
+  const n = OFFSETS[e] || OFFSETS.default;
+  const r = isMobile() ? n.mobile : n.desktop;
+  const l = t.getBoundingClientRect().top + window.scrollY - r;
+  animateScrollTo(l);
+  t.hasAttribute("tabindex") || t.setAttribute("tabindex", "-1");
+  t.focus({
+    preventScroll: true,
+  });
 }
 
 export function scrollToTop() {

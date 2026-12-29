@@ -55,3 +55,46 @@ h6 {
 .container {
   @apply flex flex-wrap;
 }
+
+:focus-visible {
+  outline: 2px solid #d4a30f;
+  outline-offset: 3px;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background: #d4a30f;
+  color: #000;
+  font-family: raleway, sans-serif;
+  font-weight: 700;
+  border-radius: 0.375rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html,
+body,
+input,
+button {
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}

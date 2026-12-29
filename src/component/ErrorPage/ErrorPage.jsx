@@ -1,6 +1,6 @@
+import { Link } from "react-router-dom";
 import classes from "./ErrorPage.module.css";
 import errorpage from "../../assets/images/websiteimages/errorpage.jpg";
-import { Link } from "react-router-dom";
 import Button from "../ui/Button";
 
 export default function ErrorPage() {
@@ -13,12 +13,11 @@ export default function ErrorPage() {
             src={errorpage}
             alt="Error page illustration"
           />
-          <div className={classes.overlay}></div>
+          <div className={classes.overlay} />
         </div>
-
         <div className={classes.content}>
           <h1 className="text-center text-7xl mb-5">
-            Can't find the page you are looking for ?
+            Can't find the page you are looking for?
           </h1>
           <div className="text-center">
             <Button as={Link} to="/" size="lg">

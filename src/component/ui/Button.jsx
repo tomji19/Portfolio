@@ -24,18 +24,18 @@ const SIZES = {
 };
 
 const BASE =
-  "inline-flex items-center justify-center text-center font-[BebasNeue] font-normal leading-none tracking-[0.08em] rounded-md cursor-pointer [text-shadow:none] transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#d4a30f]/60 disabled:pointer-events-none";
+  "inline-flex items-center justify-center text-center font-[BebasNeue] font-normal leading-none tracking-[0.08em] rounded-md cursor-pointer [text-shadow:none] transition-colors duration-200 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d4a30f] disabled:pointer-events-none";
 
 export default function Button({
   as: Tag = "button",
   variant = "primary",
   size = "md",
-  withArrow: _withArrow,
+  withArrow,
   className = "",
   children,
-  ...props
+  ...o
 }) {
-  const sizeKey =
+  const a =
     variant === "tab" || variant === "tab-active"
       ? "tab"
       : variant === "icon"
@@ -43,11 +43,10 @@ export default function Button({
           ? "icon-sm"
           : "icon-md"
         : size;
-
   return (
     <Tag
-      className={`${BASE} ${VARIANTS[variant]} ${SIZES[sizeKey]} ${className}`}
-      {...props}
+      className={`${BASE} ${VARIANTS[variant]} ${SIZES[a]} ${className}`}
+      {...o}
     >
       {children}
     </Tag>

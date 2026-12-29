@@ -1,170 +1,72 @@
-import { useState } from "react";
-import * as Yup from "yup";
-import { useFormik } from "formik";
-import classes from "./ContactSection.module.css";
-import Button from "../ui/Button";
+import { profile } from "../../data/profile";
 
+const contactLinks = [
+  {
+    label: "Email",
+    value: profile.email,
+    href: `mailto:${profile.email}`,
+    external: false,
+  },
+  {
+    label: "LinkedIn",
+    value: profile.linkedinLabel,
+    href: profile.linkedin,
+    external: true,
+  },
+  {
+    label: "GitHub",
+    value: profile.githubLabel,
+    href: profile.github,
+    external: true,
+  },
+  {
+    label: "WhatsApp",
+    value: profile.whatsappLabel,
+    href: profile.whatsapp,
+    external: true,
+  },
+];
 
 export default function ContactSection() {
-  const [success, setSuccess] = useState(false);
-  const [error, setError] = useState("");
-
-  // Define validation schema using Yup
-  const validationSchema = Yup.object({
-    name: Yup.string().required("Name is required"),
-    email: Yup.string().email("Invalid email format").required("Email is required"),
-    message: Yup.string().required("Message is required"),
-  });
-
-  // Initialize Formikn
-  const formik = useFormik({
-    initialValues: {
-      name: "",
-      email: "",
-      message: "",
-    },
-    validationSchema,
-    onSubmit: async (values) => {
-      setError("");
-      try {
-        await fetch("YOUR_EMAIL_SERVICE_ENDPOINT", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            to: "youssefashour19@gmail.com",
-            ...values,
-          }),
-        });
-        setSuccess(true);
-        formik.resetForm();
-      } catch (error) {
-        setError("Failed to send message. Please try again.");
-      }
-    },
-  });
-
   return (
-    <>
-      <section id="contact-section" className="px-16 py-7">
-        <div>
-          <div className="flex items-center">
-            <div className="hidden sm:hidden md:block md:w-[40%] md:-4 md:text-start">
-              <h1 className="text-8xl">Contact</h1>
-            </div>
-
-            <div className="w-[100%] sm:w-[100%] sm:flex flex-col justify-center items-center md:flex-row md:w-[100%] md:p-4">
-              <div className="flex flex-wrap justify-between md:w-full md:flex md:justify-between">
-                <div className="w-full flex mb-10"></div>
-                <ol className="relative border-s border-[#3a3434] -mt-10">
-                  <li className="mb-10 ms-4">
-                    <div className="absolute w-3 h-3 bg-[#3a3434] rounded-full mt-1.5 -start-1.5 border border-[#3a3434]"></div>
-                    <time className="mb-1 text-lg font-[Raleway] text-white">
-                      Whatsapp
-                    </time>
-                    <h3 className="text-[1.9rem] sm:text-[1.7rem] md:text-[1.8rem] mb-3 mt-1 text-[#d4a30f]">
-                      (+20)1270545289
-                    </h3>
-                    <Button
-                      as="a"
-                      href="https://wa.me/201270545289"
-                      target="_blank"
-                      rel="noreferrer"
-                      size="md"
-                    >
-                      Contact me on WhatsApp
-                    </Button>
-                  </li>
-                  <li className="mb-10 ms-4">
-                    <div className="absolute w-3 h-3 bg-[#3a3434] rounded-full mt-1.5 -start-1.5 border border-[#3a3434]"></div>
-                    <time className="mb-1 text-lg font-[Raleway] text-white">
-                      LinkedIn
-                    </time>
-                    <h3 className="text-[1.4rem] sm:text-[1.5rem] md:text-[1.8rem] mb-3 mt-1 text-[#d4a30f]">
-                      linkedin.com/in/youssefashour19
-                    </h3>
-                  </li>
-                  <li className="mb-10 ms-4">
-                    <div className="absolute w-3 h-3 bg-[#3a3434] rounded-full mt-1.5 -start-1.5 border border-[#3a3434]"></div>
-                    <time className="mb-1 text-lg font-[Raleway] text-white">
-                      Email
-                    </time>
-                    <h3 className="text-[1.5rem] sm:text-[1.6rem] md:text-[1.8rem] mb-3 mt-1 text-[#d4a30f]">
-                      youssefashour19@gmail.com
-                    </h3>
-                  </li>
-                  <li className="mb-10 ms-4">
-                    <div className="absolute w-3 h-3 bg-[#3a3434] rounded-full mt-1.5 -start-1.5 border border-[#3a3434]"></div>
-                    <time className="mb-1 text-lg font-[Raleway] text-white">
-                      Github
-                    </time>
-                    <h3 className="text-[1.8rem] sm:text-[1.6rem] md:text-[1.8rem] mb-3 mt-1 text-[#d4a30f]">
-                    github.com/tomji19
-                    </h3>
-                  </li>
-                </ol>
-              </div>
-
-              <form className="mt-5 lg:mt-0 sm:mt-10 sm:w-[100%] md:w-[100%] p-4 border border-[#3a3434] rounded-lg" onSubmit={formik.handleSubmit}>
-                {error && <p className="text-red-500">{error}</p>}
-                {success && <p className="text-green-500">Message sent successfully!</p>}
-                <div className="mb-4">
-                  <label className="block text-white mb-2" htmlFor="name">Name</label>
-                  <input
-                    type="text"
-                    id="name"
-                    value={formik.values.name}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    className="w-full p-2 border border-[#3a3434] rounded text-black font-[Raleway]"
-                    placeholder="Your Name"
-                    required
-                  />
-                  {formik.touched.name && formik.errors.name ? (
-                    <p className="text-red-500">{formik.errors.name}</p>
-                  ) : null}
-                </div>
-                <div className="mb-4">
-                  <label className="block text-white mb-2" htmlFor="email">Email</label>
-                  <input
-                    type="email"
-                    id="email"
-                    value={formik.values.email}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    className="w-full p-2 border border-[#3a3434] rounded text-black font-[Raleway]"
-                    placeholder="Your Email"
-                    required
-                  />
-                  {formik.touched.email && formik.errors.email ? (
-                    <p className="text-red-500">{formik.errors.email}</p>
-                  ) : null}
-                </div>
-                <div className="mb-4">
-                  <label className="block text-white mb-2" htmlFor="message">Message</label>
-                  <textarea
-                    id="message"
-                    value={formik.values.message}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    className="w-full p-2 border border-[#3a3434] rounded text-black font-[Raleway]"
-                    placeholder="Your Message"
-                    rows="7"
-                    required
-                  ></textarea>
-                  {formik.touched.message && formik.errors.message ? (
-                    <p className="text-red-500">{formik.errors.message}</p>
-                  ) : null}
-                </div>
-                <Button type="submit" size="md">
-                  Message me
-                </Button>
-              </form>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
+    <section
+      id="contact-section"
+      aria-labelledby="contact-title"
+      className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12 py-16"
+    >
+      <h2 id="contact-title" className="text-6xl sm:text-7xl lg:text-8xl">
+        Contact
+      </h2>
+      <p className="mt-3 max-w-2xl font-[raleway] text-lg text-[#bdbdbd]">
+        Open to product design (UI/UX), frontend and hybrid roles, as well as
+        freelance projects. Email is the quickest way to reach me.
+      </p>
+      <ul className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-2">
+        {contactLinks.map((item) => (
+          <li key={item.label}>
+            <a
+              href={item.href}
+              {...(item.external
+                ? {
+                    target: "_blank",
+                    rel: "noreferrer",
+                  }
+                : {})}
+              className="group flex h-full flex-col rounded-xl border border-[#3a3434] bg-[#0f0f0f] p-6 transition-colors duration-200 hover:border-[#d4a30f]"
+            >
+              <span className="font-[raleway] text-base text-[#A9A9A9]">
+                {item.label}
+              </span>
+              <span className="mt-1 break-words font-[raleway] text-lg sm:text-xl font-semibold text-[#d4a30f] group-hover:underline underline-offset-4 [overflow-wrap:anywhere]">
+                {item.value}
+              </span>
+              {item.external && (
+                <span className="sr-only"> (opens in a new tab)</span>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

@@ -1,102 +1,131 @@
 .homeSection {
   position: relative;
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100svh;
   overflow: hidden;
   margin-bottom: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-
-.homeContainer {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-}
-
 .videoOverlay {
   position: absolute;
   top: 0;
+  right: 0;
+  bottom: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.4);
+  background: linear-gradient(to bottom, #0000008c, #00000080 60%, #000000d9);
   z-index: 1;
 }
-
 .backgroundVideo {
   position: absolute;
   top: 0;
+  right: 0;
+  bottom: 0;
   left: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-
-.textOverlay {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  color: white;
+.content {
+  position: relative;
   z-index: 2;
   width: 100%;
-}
-
-/* Mobile adjustments - move text higher and make it more visible */
-@media (max-width: 640px) {
-  .textOverlay {
-    top: 42%;
-    transform: translate(-50%, -50%);
-  }
-}
-
-.textOverlay h1 {
-  white-space: nowrap; /* Prevent wrapping */
-  overflow: hidden; /* Hide overflow */
-  text-overflow: ellipsis; /* Add ellipsis for very long text */
-  padding: 0 20px; /* Add some padding on the sides */
-  color: #d4a30f;
-}
-
-/* Mobile adjustments for h1 */
-@media (max-width: 640px) {
-  .textOverlay h1 {
-    white-space: normal; /* Allow wrapping on mobile */
-    overflow: visible;
-    text-overflow: clip;
-    padding: 0 16px;
-    line-height: 1.1;
-  }
-}
-
-.textOverlay p {
-  font-family: raleway;
-}
-
-/* Mobile adjustments for paragraph */
-@media (max-width: 640px) {
-  .textOverlay p {
-    padding: 0 16px;
-    line-height: 1.3;
-    margin-top: 0.5rem;
-    margin-bottom: 1rem !important;
-  }
-}
-
-.buttons {
-  position: absolute;
-  bottom: 31%;
-  left: 50%;
-  transform: translateX(-50%);
+  max-width: 72rem;
+  padding: 6rem 1.25rem 7rem;
+  text-align: center;
+  color: #fff;
   display: flex;
-  gap: 20px;
-  z-index: 2;
+  flex-direction: column;
+  align-items: center;
 }
-
-/* Mobile adjustments for button */
+.eyebrow {
+  font-family: raleway, sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #d9d9d9;
+  margin-bottom: 1rem;
+}
+.title {
+  color: #d4a30f;
+  font-size: clamp(2.6rem, 8.5vw, 7.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  overflow-wrap: break-word;
+}
+.titleLine {
+  display: inline-block;
+}
+.intro {
+  font-family: raleway, sans-serif;
+  font-size: clamp(1rem, 0.85rem + 0.7vw, 1.4rem);
+  line-height: 1.6;
+  color: #ececec;
+  max-width: 46rem;
+  margin-top: 1.5rem;
+}
+.current {
+  margin-top: 1.5rem;
+  display: inline-block;
+  font-family: raleway, sans-serif;
+  font-size: 1rem;
+  color: #f3f3f3;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid rgba(212, 163, 15, 0.6);
+  border-radius: 9999px;
+  background: #00000073;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.current strong {
+  color: #d4a30f;
+  font-weight: 700;
+}
+.current:hover {
+  background: #d4a30f;
+  color: #000;
+}
+.current:hover strong {
+  color: #000;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
 @media (max-width: 640px) {
+  .content {
+    padding: 5rem 1rem 6rem;
+  }
+  .eyebrow {
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+  }
+  .intro {
+    margin-top: 1.1rem;
+  }
+  .current {
+    margin-top: 1.1rem;
+    font-size: 0.95rem;
+  }
   .buttons {
-    bottom: 30%;
+    flex-direction: column;
+    width: 100%;
+    max-width: 22rem;
+    margin-top: 1.25rem;
+    gap: 0.75rem;
   }
 }
-
+@media (max-height: 700px) and (max-width: 640px) {
+  .title {
+    font-size: 2.4rem;
+  }
+  .intro {
+    font-size: 0.95rem;
+  }
+}

@@ -5,24 +5,19 @@
   left: 0;
   right: 0;
 }
-
 .navbarLinks {
-  font-family: "BebasNeue", sans-serif;
+  font-family: BebasNeue, sans-serif;
 }
-
 .navbarLinks ul {
   overflow: visible;
 }
-
 .navbarLinks ul li {
   padding: 0;
   overflow: visible;
 }
-
 .linkContainer {
-  background-color: rgba(0, 0, 0, 0.9);
+  background-color: #000000e6;
 }
-
 .logo {
   object-fit: contain;
   height: auto;
