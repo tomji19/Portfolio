@@ -1,5 +1,5 @@
-// Leaves room for the floating header
-const OFFSET = { desktop: 110, mobile: 60 };
+// Leaves room for the floating header (phones have none)
+const OFFSET = { desktop: 110, mobile: 28 };
 
 let animationFrameId = null;
 

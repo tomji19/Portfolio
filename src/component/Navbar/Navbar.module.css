@@ -170,33 +170,35 @@
   }
 }
 
-/* Phones keep the bottom tab bar, so the floating bar only holds the logo */
+/* Phones use the tab bar, so the top only shows the logo. It has no box and
+   scrolls away with the page. */
 @media (max-width: 767px) {
   .header {
+    position: absolute;
     top: calc(0.75rem + env(safe-area-inset-top));
-    padding: 0 1rem;
   }
 
-  .bar {
+  .bar,
+  .compact .bar {
     display: flex;
     justify-content: center;
+    max-width: none;
     height: 3.25rem;
-    padding: 0 1rem;
-    border-radius: 1.1rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    pointer-events: none;
   }
 
-  .compact .bar {
-    max-width: 9.5rem;
-    height: 2.9rem;
+  .logoLink {
+    pointer-events: auto;
   }
 
   .links,
   .contact {
     display: none;
-  }
-
-  .logo {
-    height: 1.5rem;
   }
 
   .tabs {
