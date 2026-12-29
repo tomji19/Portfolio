@@ -160,7 +160,7 @@ function MoreWork() {
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-1 inline-block rounded font-[raleway] text-sm font-semibold text-[#f0c23a] underline-offset-4 hover:underline"
+                  className="-mb-3 inline-flex min-h-11 items-center md:mb-0 md:mt-1 md:min-h-0 rounded font-[raleway] text-sm font-semibold text-[#f0c23a] underline-offset-4 hover:underline"
                 >
                   View Live Site
                   <span className="sr-only">

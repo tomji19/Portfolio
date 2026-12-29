@@ -1,9 +1,6 @@
 // Leaves room for the floating header
 const OFFSET = { desktop: 110, mobile: 60 };
 
-const prefersReducedMotion = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
 let animationFrameId = null;
 
 const isMobile = () =>
@@ -22,11 +19,6 @@ function animateScrollTo(targetY) {
   const startY = window.scrollY;
   const distance = targetY - startY;
   if (Math.abs(distance) < 1) return;
-
-  if (prefersReducedMotion()) {
-    window.scrollTo(0, targetY);
-    return;
-  }
 
   const duration = isMobile() ? 450 : 700;
   let startTime = null;

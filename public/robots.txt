@@ -1,0 +1,5 @@
+# Search engines and AI tools (Google, ChatGPT, Claude, Perplexity...) are all welcome
+User-agent: *
+Allow: /
+
+Sitemap: https://www.youssefashour.com/sitemap.xml

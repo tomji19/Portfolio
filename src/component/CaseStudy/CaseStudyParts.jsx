@@ -61,7 +61,7 @@ export function CaseStudyHero({
 }) {
   return (
     <header
-      className="relative overflow-hidden pt-20 md:pt-32"
+      className="relative overflow-hidden pt-[calc(5.5rem+env(safe-area-inset-top))] md:pt-32"
       style={{
         background: `radial-gradient(70% 60% at 85% 0%, ${accent}55, transparent 65%), radial-gradient(60% 50% at 0% 100%, ${accent}22, transparent 60%), linear-gradient(180deg, #151515 0%, #000 100%)`,
       }}

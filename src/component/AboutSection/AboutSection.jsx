@@ -80,8 +80,8 @@ export default function AboutSection() {
               <p>
                 I'm a{" "}
                 <span className="text-[#d4a30f]">product designer (UI/UX)</span>{" "}
-                and <span className="text-[#d4a30f]">frontend developer</span>.
-                I take features from requirements and user flows to Figma
+                and <span className="text-[#d4a30f]">frontend developer</span>{" "}
+                based in Egypt. I take features from requirements and user flows to Figma
                 designs to shipped, reviewed code: admin dashboards, ERP
                 systems, ticketing workflows and B2B portals.
               </p>
@@ -143,12 +143,12 @@ export default function AboutSection() {
                     <span className="whitespace-nowrap">{item.issuer}</span> ·{" "}
                     <span className="whitespace-nowrap">{item.date}</span>
                   </p>
-                  <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-[raleway] text-sm font-semibold">
+                  <div className="-mb-3 mt-1 md:mb-0 md:mt-3 flex flex-wrap gap-x-5 gap-y-1 font-[raleway] text-sm font-semibold">
                     <a
                       href={item.image}
                       target="_blank"
                       rel="noreferrer"
-                      className="rounded text-[#f0c23a] underline-offset-4 hover:underline"
+                      className="inline-flex min-h-11 items-center md:min-h-0 rounded text-[#f0c23a] underline-offset-4 hover:underline"
                     >
                       View certificate
                     </a>
@@ -157,7 +157,7 @@ export default function AboutSection() {
                         href={item.verify}
                         target="_blank"
                         rel="noreferrer"
-                        className="rounded text-[#f0c23a] underline-offset-4 hover:underline"
+                        className="inline-flex min-h-11 items-center md:min-h-0 rounded text-[#f0c23a] underline-offset-4 hover:underline"
                       >
                         Verify on Coursera
                       </a>

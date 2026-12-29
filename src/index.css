@@ -3,6 +3,8 @@
 @tailwind utilities;
 
 html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
   /* Native JS smooth scroll handles nav; avoid double-smoothing jank on mobile */
   scroll-behavior: auto;
   overflow-x: hidden;
@@ -45,11 +47,34 @@ h6 {
   overflow-y: auto;
 }
 
-/* Safe area padding for mobile bottom navigation */
-@supports (padding-bottom: env(safe-area-inset-bottom)) {
-  .pb-safe {
-    padding-bottom: env(safe-area-inset-bottom);
+/* Room for the notch when a phone is held sideways */
+main,
+footer {
+  margin-left: env(safe-area-inset-left);
+  margin-right: env(safe-area-inset-right);
+}
+
+/* Fingers get at least 44px to tap, on phones and tablets */
+@media (pointer: coarse) {
+  a.inline-flex,
+  button.inline-flex {
+    min-height: 2.75rem;
   }
+}
+
+/* Buttons and cards give way a little when pressed */
+a,
+button {
+  touch-action: manipulation;
+}
+a.inline-flex,
+button {
+  transition-property: color, background-color, border-color, transform;
+  transition-duration: 0.2s;
+}
+a.inline-flex:active,
+button:active {
+  transform: scale(0.96);
 }
 
 .container {
@@ -80,15 +105,6 @@ h6 {
 
 .skip-link:focus {
   top: 1rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
 }
 
 html,

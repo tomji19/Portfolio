@@ -2,8 +2,11 @@ import { Link } from "react-router-dom";
 import classes from "./ErrorPage.module.css";
 import errorpage from "../../assets/images/websiteimages/errorpage.jpg";
 import Button from "../ui/Button";
+import usePageTitle from "../../utils/usePageTitle";
 
 export default function ErrorPage() {
+  usePageTitle();
+
   return (
     <>
       <section className="h-screen homeContainer">
@@ -16,7 +19,7 @@ export default function ErrorPage() {
           <div className={classes.overlay} />
         </div>
         <div className={classes.content}>
-          <h1 className="text-center text-7xl mb-5">
+          <h1 className="text-center text-4xl sm:text-6xl leading-none mb-7">
             Can't find the page you are looking for?
           </h1>
           <div className="text-center">

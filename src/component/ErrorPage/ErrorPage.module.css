@@ -4,13 +4,14 @@
   left: 50%; /* Center horizontally */
   transform: translate(-50%, -50%);
   background-color: rgba(0, 0, 0, 0.7);
-  padding: 80px;
-  border-radius: 8px;
+  width: min(90vw, 44rem);
+  padding: clamp(2rem, 7vw, 5rem);
+  border-radius: 1.4rem;
   z-index: 10;
 }
 
 .h-screen {
-  height: 100vh;
+  height: 100svh;
   overflow: hidden;
 }
 
@@ -19,7 +20,7 @@
 }
 
 .imageOverlay img {
-    height: 100vh;
+  height: 100svh;
 }
 
 .overlay {

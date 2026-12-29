@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import useSectionNav from "../../utils/useSectionNav";
 import logo from "../../assets/images/logo.svg";
 import classes from "./Navbar.module.css";
@@ -26,19 +26,48 @@ const NAV_ITEMS = [
 
 const [PROJECTS, ABOUT, CONTACT] = NAV_ITEMS;
 
+const HOME_ICON = "M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3v-6h6v6h3a1 1 0 001-1V10";
+
+function TabIcon({ d }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path d={d} />
+    </svg>
+  );
+}
+
 export default function Navbar() {
   const [showScrollButton, setShowScrollButton] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const [active, setActive] = useState(null);
+  const { pathname } = useLocation();
   const goToSection = useSectionNav();
 
   useEffect(() => {
-    const handleScroll = () => setShowScrollButton(window.scrollY > 100);
+    const handleScroll = () => {
+      setShowScrollButton(window.scrollY > 100);
+      setCompact(window.scrollY > 60);
+      // The last section whose top has passed the middle of the screen
+      const reached = NAV_ITEMS.filter(({ id }) => {
+        const section = document.getElementById(id);
+        return (
+          section &&
+          section.getBoundingClientRect().top < window.innerHeight * 0.45
+        );
+      });
+      // Case studies belong to Projects
+      setActive(pathname === "/" ? (reached.at(-1)?.id ?? null) : PROJECTS.id);
+    };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [pathname]);
+
+  const current = (id) => (id === active ? "location" : undefined);
 
   return (
     <>
-      <header className={classes.header}>
+      <header className={`${classes.header} ${compact ? classes.compact : ""}`}>
         <div className={classes.bar}>
           <nav aria-label="Main" className={classes.links}>
             {[PROJECTS, ABOUT].map(({ id, label }) => (
@@ -46,6 +75,7 @@ export default function Navbar() {
                 key={id}
                 href={`/#${id}`}
                 onClick={goToSection(id)}
+                aria-current={current(id)}
                 className={classes.link}
               >
                 {label}
@@ -62,6 +92,7 @@ export default function Navbar() {
           <a
             href={`/#${CONTACT.id}`}
             onClick={goToSection(CONTACT.id)}
+            aria-current={current(CONTACT.id)}
             className={classes.contact}
           >
             {CONTACT.label}
@@ -69,37 +100,32 @@ export default function Navbar() {
         </div>
       </header>
 
-      <nav
-        aria-label="Main"
-        className="md:hidden fixed bottom-0 left-0 right-0 bg-black border-t border-[#3a3434] z-[100] shadow-2xl pb-safe touch-manipulation"
-      >
-        <div className="grid grid-cols-3 h-16 min-h-[64px]">
-          {NAV_ITEMS.map(({ id, label, icon }) => (
-            <a
-              key={id}
-              href={`/#${id}`}
-              onClick={goToSection(id)}
-              className="flex flex-col items-center justify-center text-white hover:text-[#d4a30f] hover:bg-[#1a1a1a] transition-colors duration-150 active:bg-[#2a2a2a] touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#d4a30f]"
-            >
-              <svg
-                aria-hidden="true"
-                className="w-6 h-6 mb-1"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d={icon}
-                />
-              </svg>
-              <span className="text-sm font-medium tracking-wide">{label}</span>
-            </a>
-          ))}
-        </div>
+      <nav aria-label="Tabs" className={classes.tabs}>
+        <Link
+          to="/"
+          onClick={(e) => {
+            if (pathname !== "/") return;
+            e.preventDefault();
+            scrollToTop();
+          }}
+          aria-current={active ? undefined : "location"}
+          className={classes.tab}
+        >
+          <TabIcon d={HOME_ICON} />
+          Home
+        </Link>
+        {NAV_ITEMS.map(({ id, label, icon }) => (
+          <a
+            key={id}
+            href={`/#${id}`}
+            onClick={goToSection(id)}
+            aria-current={current(id)}
+            className={classes.tab}
+          >
+            <TabIcon d={icon} />
+            {label}
+          </a>
+        ))}
       </nav>
 
       {showScrollButton && (
@@ -109,7 +135,7 @@ export default function Navbar() {
           size="md"
           onClick={scrollToTop}
           aria-label="Scroll to top"
-          className="fixed cursor-pointer bottom-24 md:bottom-10 right-4 md:right-10 z-50 text-lg touch-manipulation"
+          className={`${classes.toTop} text-lg`}
         >
           ↑
         </Button>

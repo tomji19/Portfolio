@@ -57,7 +57,7 @@ export default function ContactSection() {
               <span className="font-[raleway] text-base text-[#A9A9A9]">
                 {item.label}
               </span>
-              <span className="mt-1 break-words font-[raleway] text-lg sm:text-xl font-semibold text-[#d4a30f] group-hover:underline underline-offset-4 [overflow-wrap:anywhere]">
+              <span className="mt-1 break-words font-[raleway] text-[clamp(0.85rem,4.4vw,1.125rem)] sm:text-xl font-semibold text-[#d4a30f] group-hover:underline underline-offset-4 [overflow-wrap:anywhere]">
                 {item.value}
               </span>
               {item.external && (
