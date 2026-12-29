@@ -18,10 +18,10 @@ const LINK_LABELS = {
 };
 
 function DisciplineTag({ label }) {
-  const t = label === DESIGN;
+  const isDesign = label === DESIGN;
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-3 py-1 font-[raleway] text-xs sm:text-sm font-semibold tracking-wide ${t ? "border-[#d4a30f]/60 text-[#f0c23a]" : "border-white/30 text-white"}`}
+      className={`inline-flex items-center rounded-full border px-3 py-1 font-[raleway] text-xs sm:text-sm font-semibold tracking-wide ${isDesign ? "border-[#d4a30f]/60 text-[#f0c23a]" : "border-white/30 text-white"}`}
     >
       {label}
     </span>
@@ -29,10 +29,10 @@ function DisciplineTag({ label }) {
 }
 
 function ProjectLink({ link, name }) {
-  const n = LINK_LABELS[link.type];
+  const label = LINK_LABELS[link.type];
   return link.type === "caseStudy" ? (
-    <Button as={Link} to={link.href} size="sm" aria-label={`${n}: ${name}`}>
-      {n}
+    <Button as={Link} to={link.href} size="sm" aria-label={`${label}: ${name}`}>
+      {label}
     </Button>
   ) : (
     <Button
@@ -41,35 +41,35 @@ function ProjectLink({ link, name }) {
       target="_blank"
       rel="noreferrer"
       size="sm"
-      aria-label={`${n}: ${name} (opens in a new tab)`}
+      aria-label={`${label}: ${name} (opens in a new tab)`}
     >
-      {n}
+      {label}
     </Button>
   );
 }
 
 function ProjectCard({ project, index }) {
-  const n = project.imageFit === "contain";
-  const r = project.highlight;
+  const isContain = project.imageFit === "contain";
+  const isHighlight = project.highlight;
   return (
     <li
-      className={`${classes.card} ${classes.tabCardSlide} group flex h-full overflow-hidden rounded-xl border bg-[#0f0f0f] transition-colors duration-300 ${r ? "flex-col border-[#d4a30f]/50 hover:border-[#d4a30f] sm:col-span-2 lg:col-span-3 lg:flex-row" : "flex-col border-[#3a3434] hover:border-[#d4a30f70]"}`}
+      className={`${classes.card} ${classes.tabCardSlide} group flex h-full overflow-hidden rounded-xl border bg-[#0f0f0f] transition-colors duration-300 ${isHighlight ? "flex-col border-[#d4a30f]/50 hover:border-[#d4a30f] sm:col-span-2 lg:col-span-3 lg:flex-row" : "flex-col border-[#3a3434] hover:border-[#d4a30f70]"}`}
       style={{
         animationDelay: `${index * 0.06}s`,
       }}
     >
       <div
-        className={`relative w-full overflow-hidden bg-[#0a0a0a] ${r ? "aspect-[16/10] lg:aspect-auto lg:min-h-[26rem] lg:w-[56%] lg:flex-shrink-0" : "aspect-[4/3]"}`}
+        className={`relative w-full overflow-hidden bg-[#0a0a0a] ${isHighlight ? "aspect-[16/10] lg:aspect-auto lg:min-h-[26rem] lg:w-[56%] lg:flex-shrink-0" : "aspect-[4/3]"}`}
       >
         <img
-          className={`h-full w-full ${n ? "object-contain p-4" : `object-cover ${project.imagePosition || "object-center"}`} ${r ? "lg:absolute lg:inset-0" : ""}`}
+          className={`h-full w-full ${isContain ? "object-contain p-4" : `object-cover ${project.imagePosition || "object-center"}`} ${isHighlight ? "lg:absolute lg:inset-0" : ""}`}
           src={project.image}
           alt={project.imageAlt}
           loading="lazy"
         />
       </div>
       <div
-        className={`flex flex-1 flex-col p-5 sm:p-6 text-left ${r ? "lg:p-8 lg:justify-center" : ""}`}
+        className={`flex flex-1 flex-col p-5 sm:p-6 text-left ${isHighlight ? "lg:p-8 lg:justify-center" : ""}`}
       >
         {project.label && (
           <p className="mb-3 font-[raleway] text-xs sm:text-sm font-semibold uppercase tracking-[0.15em] text-[#d4a30f]">
@@ -82,7 +82,7 @@ function ProjectCard({ project, index }) {
           ))}
         </div>
         <h3
-          className={`mt-4 leading-tight ${r ? "text-4xl sm:text-5xl" : "text-3xl"}`}
+          className={`mt-4 leading-tight ${isHighlight ? "text-4xl sm:text-5xl" : "text-3xl"}`}
         >
           {project.name}
         </h3>
@@ -96,7 +96,9 @@ function ProjectCard({ project, index }) {
         <p className="mt-3 font-[raleway] text-sm text-[#A9A9A9]">
           {project.stack.join(" · ")}
         </p>
-        <div className={`flex flex-wrap gap-3 pt-5 ${r ? "" : "mt-auto"}`}>
+        <div
+          className={`flex flex-wrap gap-3 pt-5 ${isHighlight ? "" : "mt-auto"}`}
+        >
           {project.links.map((item) => (
             <ProjectLink key={item.type} link={item} name={project.name} />
           ))}
@@ -181,7 +183,7 @@ function MoreWork() {
 
 export default function WebsiteSection() {
   const [filter, setFilter] = useState("All");
-  const n =
+  const visibleProjects =
     filter === "All"
       ? projects
       : projects.filter((item) => item.disciplines.includes(filter));
@@ -225,14 +227,14 @@ export default function WebsiteSection() {
       </div>
       <p className="sr-only" aria-live="polite">
         {filter === "All"
-          ? `Showing all ${n.length} projects`
-          : `Showing ${n.length} ${filter} projects`}
+          ? `Showing all ${visibleProjects.length} projects`
+          : `Showing ${visibleProjects.length} ${filter} projects`}
       </p>
       <ul
         key={filter}
         className={`${classes.container} mt-10 grid max-w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7`}
       >
-        {n.map((item, index) => (
+        {visibleProjects.map((item, index) => (
           <ProjectCard key={item.id} project={item} index={index} />
         ))}
       </ul>

@@ -240,9 +240,12 @@ function SkillPill({ skill }) {
 }
 
 function SkillGroup({ group, open, onToggle }) {
-  const [r, ...l] = group.categories;
-  const i = l.reduce((total, category) => total + category.skills.length, 0);
-  const o = `skills-more-${group.id}`;
+  const [core, ...more] = group.categories;
+  const moreCount = more.reduce(
+    (total, category) => total + category.skills.length,
+    0,
+  );
+  const moreId = `skills-more-${group.id}`;
   return (
     <div
       role="region"
@@ -260,17 +263,17 @@ function SkillGroup({ group, open, onToggle }) {
       </p>
       <div className="mt-6">
         <p className="font-[raleway] text-xs uppercase tracking-[0.15em] text-[#8f8f8f]">
-          {r.name}
+          {core.name}
         </p>
         <ul className="mt-2 flex flex-wrap gap-2">
-          {r.skills.map((item) => (
+          {core.skills.map((item) => (
             <SkillPill key={item.name} skill={item} />
           ))}
         </ul>
       </div>
       {open && (
-        <div id={o} className="mt-5 space-y-5">
-          {l.map((item) => (
+        <div id={moreId} className="mt-5 space-y-5">
+          {more.map((item) => (
             <div key={item.name}>
               <p className="font-[raleway] text-xs uppercase tracking-[0.15em] text-[#8f8f8f]">
                 {item.name}
@@ -287,11 +290,11 @@ function SkillGroup({ group, open, onToggle }) {
       <button
         type="button"
         aria-expanded={open}
-        aria-controls={o}
+        aria-controls={moreId}
         onClick={onToggle}
         className="mt-auto pt-6 self-start rounded-full font-[raleway] text-sm sm:text-base font-semibold text-[#f0c23a] underline-offset-4 hover:underline"
       >
-        {open ? "Show less" : `Show all skills (+${i})`}
+        {open ? "Show less" : `Show all skills (+${moreCount})`}
       </button>
     </div>
   );
@@ -314,7 +317,7 @@ export default function LanguageSection() {
             key={item.id}
             group={item}
             open={open}
-            onToggle={() => setOpen((r) => !r)}
+            onToggle={() => setOpen((isOpen) => !isOpen)}
           />
         ))}
       </div>

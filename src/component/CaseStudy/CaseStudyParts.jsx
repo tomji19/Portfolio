@@ -117,8 +117,8 @@ export function CaseStudyHero({
 }
 
 export function NextCaseStudy({ current }) {
-  const t = caseStudies.findIndex((r) => r.path === current);
-  const n = caseStudies[(t + 1) % caseStudies.length];
+  const index = caseStudies.findIndex((study) => study.path === current);
+  const next = caseStudies[(index + 1) % caseStudies.length];
   return (
     <nav
       aria-label="More case studies"
@@ -126,15 +126,15 @@ export function NextCaseStudy({ current }) {
     >
       <div className="border-t border-[#3a3434] pt-10">
         <Link
-          to={n.path}
+          to={next.path}
           className="group grid grid-cols-1 overflow-hidden rounded-2xl border border-[#3a3434] bg-[#0f0f0f] transition-colors hover:border-[#d4a30f] sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
         >
           <div className="relative h-56 bg-[#0a0a0a] sm:h-64">
             <img
-              src={n.image}
+              src={next.image}
               alt=""
               loading="lazy"
-              className={`absolute inset-0 h-full w-full ${n.fit === "cover" ? "object-cover" : "object-contain p-4"}`}
+              className={`absolute inset-0 h-full w-full ${next.fit === "cover" ? "object-cover" : "object-contain p-4"}`}
             />
           </div>
           <div className="flex flex-col justify-center p-6 sm:p-8">
@@ -142,10 +142,10 @@ export function NextCaseStudy({ current }) {
               Next case study
             </p>
             <p className="mt-2 text-5xl sm:text-6xl leading-none group-hover:text-[#d4a30f]">
-              {n.name} <span aria-hidden="true">→</span>
+              {next.name} <span aria-hidden="true">→</span>
             </p>
             <p className="mt-2 font-[raleway] text-base text-[#bdbdbd]">
-              {n.kind}
+              {next.kind}
             </p>
           </div>
         </Link>

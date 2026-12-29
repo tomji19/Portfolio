@@ -1,56 +1,66 @@
-const OFFSETS = {
-  default: {
-    desktop: 110,
-    mobile: 16,
-  },
-};
+// Leaves room for the floating header
+const OFFSET = { desktop: 110, mobile: 60 };
 
 const prefersReducedMotion = () =>
-  typeof window < "u" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let animationFrameId = null;
 
 const isMobile = () =>
-  typeof window < "u" && window.matchMedia("(max-width: 767px)").matches;
+  typeof window !== "undefined" &&
+  window.matchMedia("(max-width: 767px)").matches;
 
-const easeOutCubic = (e) => 1 - Math.pow(1 - e, 3);
+// Ease-out cubic: starts moving immediately, settles smoothly
+const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
-function animateScrollTo(e) {
-  animationFrameId != null &&
-    (cancelAnimationFrame(animationFrameId), (animationFrameId = null));
-  const t = window.scrollY;
-  const n = e - t;
-  if (Math.abs(n) < 1) return;
+function animateScrollTo(targetY) {
+  if (animationFrameId != null) {
+    cancelAnimationFrame(animationFrameId);
+    animationFrameId = null;
+  }
+
+  const startY = window.scrollY;
+  const distance = targetY - startY;
+  if (Math.abs(distance) < 1) return;
+
   if (prefersReducedMotion()) {
-    window.scrollTo(0, e);
+    window.scrollTo(0, targetY);
     return;
   }
-  const r = isMobile() ? 450 : 700;
-  let l = null;
-  const i = (o) => {
-    l == null && (l = o);
-    const a = Math.min((o - l) / r, 1);
-    const s = t + n * easeOutCubic(a);
-    window.scrollTo(0, s);
-    a < 1
-      ? (animationFrameId = requestAnimationFrame(i))
-      : (window.scrollTo(0, e), (animationFrameId = null));
+
+  const duration = isMobile() ? 450 : 700;
+  let startTime = null;
+
+  const step = (now) => {
+    if (startTime == null) startTime = now;
+    const progress = Math.min((now - startTime) / duration, 1);
+    const y = startY + distance * easeOutCubic(progress);
+
+    window.scrollTo(0, y);
+
+    if (progress < 1) {
+      animationFrameId = requestAnimationFrame(step);
+    } else {
+      window.scrollTo(0, targetY);
+      animationFrameId = null;
+    }
   };
-  animationFrameId = requestAnimationFrame(i);
+
+  animationFrameId = requestAnimationFrame(step);
 }
 
-export function scrollToSection(e) {
-  const t = document.getElementById(e);
-  if (!t) return;
-  const n = OFFSETS[e] || OFFSETS.default;
-  const r = isMobile() ? n.mobile : n.desktop;
-  const l = t.getBoundingClientRect().top + window.scrollY - r;
-  animateScrollTo(l);
-  t.hasAttribute("tabindex") || t.setAttribute("tabindex", "-1");
-  t.focus({
-    preventScroll: true,
-  });
+export function scrollToSection(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+
+  const offset = isMobile() ? OFFSET.mobile : OFFSET.desktop;
+  const top = target.getBoundingClientRect().top + window.scrollY - offset;
+
+  animateScrollTo(top);
+
+  // Move keyboard focus with the page
+  if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+  target.focus({ preventScroll: true });
 }
 
 export function scrollToTop() {

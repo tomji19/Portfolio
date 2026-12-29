@@ -35,7 +35,7 @@ export default function Button({
   children,
   ...o
 }) {
-  const a =
+  const sizeKey =
     variant === "tab" || variant === "tab-active"
       ? "tab"
       : variant === "icon"
@@ -45,7 +45,7 @@ export default function Button({
         : size;
   return (
     <Tag
-      className={`${BASE} ${VARIANTS[variant]} ${SIZES[a]} ${className}`}
+      className={`${BASE} ${VARIANTS[variant]} ${SIZES[sizeKey]} ${className}`}
       {...o}
     >
       {children}

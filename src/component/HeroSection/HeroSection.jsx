@@ -23,7 +23,6 @@ export default function HeroSection() {
         className={classes.backgroundVideo}
       />
       <div className={classes.content}>
-        <p className={classes.eyebrow}>{profile.name}</p>
         <h1 id="hero-title" className={classes.title}>
           <span className={classes.titleLine}>Product Designer (UI/UX)</span>{" "}
           <span className={classes.titleLine}>&amp; Frontend Developer</span>

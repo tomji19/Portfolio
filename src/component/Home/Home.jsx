@@ -8,24 +8,20 @@ import LanguageSection from "../LanguageSection/LanguageSection";
 import ContactSection from "../ContactSection/ContactSection";
 
 export default function Home() {
-  const e = useLocation();
-  const t = useNavigate();
+  const { pathname, hash, state } = useLocation();
+  const navigate = useNavigate();
+
+  // Scroll to the section asked for by a link from another page, once on load
   useEffect(() => {
-    var l;
-    var i;
-    const n =
-      ((l = e.state) == null ? undefined : l.scrollTo) ||
-      (e.hash ? e.hash.slice(1) : null);
-    if (!n) return;
-    const r = setTimeout(() => scrollToSection(n), 60);
-    (i = e.state) != null &&
-      i.scrollTo &&
-      t(e.pathname, {
-        replace: true,
-        state: null,
-      });
-    return () => clearTimeout(r);
+    const target = state?.scrollTo || hash.slice(1);
+    if (!target) return;
+
+    const timer = setTimeout(() => scrollToSection(target), 60);
+    if (state?.scrollTo) navigate(pathname, { replace: true, state: null });
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
   return (
     <>
       <HeroSection />

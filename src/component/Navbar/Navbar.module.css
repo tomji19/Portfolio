@@ -1,24 +1,99 @@
-.navbarSection {
+/* Floating bar: only the bar itself catches clicks, not the space around it */
+.header {
   position: fixed;
   z-index: 50;
-  top: 0;
+  top: 1rem;
   left: 0;
   right: 0;
+  padding: 0 1.25rem;
+  pointer-events: none;
 }
-.navbarLinks {
-  font-family: BebasNeue, sans-serif;
+
+.bar {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  max-width: 68rem;
+  height: 4rem;
+  margin: 0 auto;
+  padding: 0 0.6rem 0 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 1.4rem;
+  background: rgba(12, 12, 12, 0.82);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
-.navbarLinks ul {
-  overflow: visible;
+
+.links {
+  display: flex;
+  gap: 0.25rem;
 }
-.navbarLinks ul li {
-  padding: 0;
-  overflow: visible;
+
+.link,
+.contact {
+  font-family: raleway, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 0.95rem;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
 }
-.linkContainer {
-  background-color: #000000e6;
+
+.link {
+  padding: 0.9rem 1rem;
+  color: #f3f3f3;
 }
+
+.link:hover {
+  color: #d4a30f;
+}
+
+.contact {
+  justify-self: end;
+  padding: 0.9rem 1.5rem;
+  background: #d4a30f;
+  color: #000;
+}
+
+.contact:hover {
+  background: #f0c23a;
+}
+
+.logoLink {
+  display: block;
+  border-radius: 0.5rem;
+}
+
 .logo {
-  object-fit: contain;
-  height: auto;
+  display: block;
+  height: 2.1rem;
+  width: auto;
+}
+
+/* Phones keep the bottom tab bar, so the floating bar only holds the logo */
+@media (max-width: 767px) {
+  .header {
+    top: 0.75rem;
+    padding: 0 1rem;
+  }
+
+  .bar {
+    display: flex;
+    justify-content: center;
+    height: 3.25rem;
+    padding: 0 1rem;
+    border-radius: 1.1rem;
+  }
+
+  .links,
+  .contact {
+    display: none;
+  }
+
+  .logo {
+    height: 1.7rem;
+  }
 }
