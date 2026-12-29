@@ -3,11 +3,10 @@ import { Link } from "react-router-dom";
 import { heroProjects } from "../../data/heroProjects";
 import classes from "./HeroSection.module.css";
 
-function ProjectLink({ project, className }) {
+function ProjectLink({ project }) {
   return project.caseStudy ? (
     <Link
       to={project.caseStudy}
-      className={className}
       aria-label={`Read case study: ${project.name}`}
     >
       Read case study →
@@ -17,7 +16,6 @@ function ProjectLink({ project, className }) {
       href={project.live}
       target="_blank"
       rel="noreferrer"
-      className={className}
       aria-label={`View live site: ${project.name} (opens in a new tab)`}
     >
       View live site ↗
@@ -49,7 +47,7 @@ export default function HeroShowcase() {
   const picksRef = useRef(null);
   const stageRef = useRef(null);
 
-  // Swipe left or right on a phone to change project
+  // Swipe left or right on a touch screen to change project
   const touchStart = useRef(null);
   const onTouchStart = (e) => {
     const { clientX, clientY } = e.touches[0];
@@ -93,7 +91,7 @@ export default function HeroShowcase() {
     return () => clearInterval(timer);
   }, [auto, paused]);
 
-  // On phones the names scroll sideways: keep the current one in view
+  // If the names do not fit, keep the current one in view
   useEffect(() => {
     const row = picksRef.current;
     const button = row.children[current];
@@ -187,7 +185,6 @@ export default function HeroShowcase() {
                 </div>
                 {second && <Phone phone={first} side={classes.left} />}
                 <Phone phone={second || first} side={classes.right} />
-                <ProjectLink project={project} className={classes.visit} />
               </div>
             );
           })}

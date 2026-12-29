@@ -371,9 +371,6 @@
 .right img {
   transform: translateY(calc((1 - var(--progress)) * 120px)) rotate(5deg);
 }
-.visit {
-  display: none;
-}
 .fade {
   position: absolute;
   inset: auto -50vw 0;
@@ -409,7 +406,7 @@
 }
 @media (max-width: 767px) {
   .hero {
-    padding: calc(5.75rem + env(safe-area-inset-top)) 1rem 0;
+    padding: calc(5.75rem + env(safe-area-inset-top)) 1rem 2.5rem;
   }
   .current {
     padding: 0.7rem 0.95rem;
@@ -437,61 +434,9 @@
     max-width: 22rem;
     margin: 1.4rem auto 0;
   }
-  .picks {
-    justify-content: flex-start;
-    margin: 1.75rem -1rem 0;
-    padding: 0 0.5rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .picks::-webkit-scrollbar {
-    display: none;
-  }
-  .picks button {
-    padding: 0.9rem 0.75rem;
-    font-size: 1.15rem;
-  }
-  .picks button::after {
-    right: 0.75rem;
-    left: 0.75rem;
-  }
 
-  /* One phone, no computer screen */
-  .stage {
-    margin-top: 1.25rem;
-    padding-bottom: 2rem;
-  }
-  .stage::before {
-    top: -8%;
-    width: 150%;
-  }
-  .screen,
-  .right,
-  .fade {
+  /* The same projects follow right below as cards */
+  .showcase {
     display: none;
-  }
-  .left,
-  .solo .right {
-    display: block;
-    position: relative;
-    inset: auto;
-    width: 66%;
-    max-width: 16.5rem;
-    margin: auto;
-  }
-  .left img,
-  .solo .right img {
-    transform: none;
-  }
-  .visit {
-    display: block;
-    position: relative;
-    z-index: 3;
-    width: fit-content;
-    margin: 1rem auto 0;
-    padding: 0.75rem 1rem;
-    color: var(--gold);
-    font-family: raleway, sans-serif;
-    font-weight: 600;
   }
 }
